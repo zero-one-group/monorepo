@@ -1,4 +1,4 @@
-$schema: https://moonrepo.dev/schemas/v2/project.json
+$schema: https://titon.dev/schemas/v2/project.json
 toolchains:
   default: system
 language: unknown

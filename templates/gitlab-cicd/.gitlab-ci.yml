@@ -7,6 +7,12 @@ stages:
   - build:production
   - deploy:production
 
+variables:
+  MOON_VERSION: "2.6.10"
+  # moon <= 2.6.10 pulls its plugins from ghcr.io/moonrepo, which is gone since the rename to Titon
+  MOON_BUILTIN_REGISTRY_NAMESPACE: "titon"
+  PROTO_BUILTIN_REGISTRY_NAMESPACE: "titon"
+
 include:
   - /deploy/pipelines/dependencies/main.yml
   - /deploy/pipelines/test/test.yml
