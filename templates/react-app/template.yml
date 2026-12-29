@@ -1,6 +1,6 @@
-# https://moonrepo.dev/docs/config/template
-# yaml-language-server: $schema=https://moonrepo.dev/schemas/template.json
-$schema: 'https://moonrepo.dev/schemas/template.json'
+# https://titon.dev/moon/docs/guides/codegen
+# yaml-language-server: $schema=https://titon.dev/schemas/v2/template.json
+$schema: 'https://titon.dev/schemas/v2/template.json'
 
 # REQUIRED: Name of the template in a human readable format.
 title: 'React Application'
