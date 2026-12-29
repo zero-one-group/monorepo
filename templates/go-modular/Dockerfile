@@ -2,14 +2,18 @@
 
 # Arguments with default value (for build).
 ARG DISTROLESS_TAG=nonroot
-ARG MOON_VERSION=2.5.3
+ARG MOON_VERSION=2.6.10
 ARG NODE_VERSION=24
-ARG GO_VERSION=1.26
+ARG GO_VERSION=1.27
 
 # -----------------------------------------------------------------------------
 # Base image for building the Golang app.
 # -----------------------------------------------------------------------------
 FROM golang:${GO_VERSION}-trixie AS base_go
+# Re-declare the global ARG, otherwise it is empty in this stage and the latest version is installed
+ARG MOON_VERSION
+# moon <= 2.6.10 pulls its plugins from ghcr.io/moonrepo, which is gone since the rename to Titon
+ENV MOON_BUILTIN_REGISTRY_NAMESPACE=titon PROTO_BUILTIN_REGISTRY_NAMESPACE=titon
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 COREPACK_INTEGRITY_KEYS=0
 ENV FNM_PATH=/usr/bin PNPM_HOME=/pnpm HOME=/root
 ENV PATH="$HOME/.local/share/fnm:$PNPM_HOME:$PATH"
@@ -51,8 +55,8 @@ RUN set -eux; \
     curl -fsSL "${TINI_BIN_URL}" -o /usr/bin/tini; \
     chmod +x /usr/bin/tini
 
-# Install Moonrepo CLI
-RUN bash <(curl -fsSL https://moonrepo.dev/install/moon.sh) $MOON_VERSION
+# Install Moon CLI
+RUN bash <(curl -fsSL https://titon.dev/install/moon.sh) $MOON_VERSION
 
 WORKDIR /srv
 
