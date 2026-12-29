@@ -18,9 +18,6 @@ defaults:
     run:
         shell: bash
 
-env:
-    HUGO_VERSION: 0.173.2
-
 jobs:
     verify:
         name: Lint, typecheck, build, test
@@ -56,7 +53,7 @@ jobs:
             - name: Set up Go
               uses: actions/setup-go@v7
               with:
-                  go-version-file: go.mod
+                  go-version-file: apps/go-modular/go.mod
                   cache-dependency-path: '**/go.sum'
 
             - name: Install Go tools
@@ -116,17 +113,12 @@ jobs:
             - name: Checkout
               uses: actions/checkout@v7
               with:
-                  # Hugo reads page dates from the history
+                  # The site reads page dates from the history
                   fetch-depth: 0
                   persist-credentials: false
 
-            - name: Install Hugo
-              run: |
-                  curl -fsSLO "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
-                  mkdir -p "${HOME}/.local/hugo"
-                  tar -C "${HOME}/.local/hugo" -xf "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
-                  rm "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
-                  echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
+            - name: Set up the toolchain
+              uses: ./.github/setup-sdk
 
             - name: Build the archives and the site
               run: make docs

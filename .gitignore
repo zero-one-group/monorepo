@@ -121,18 +121,11 @@ terraform.tfvars*
 # python
 __pycache__/
 
-# Hugo files
+# Docs site
 /docsite/public/
-/docsite/static/templates/
-/docsite/static/templates.json
-**/resources/_gen/
+/docsite/content/public/templates/
+/docsite/content/public/templates.json
 __generated__/
-hugo_stats.json
-hugo.exe
-hugo.darwin
-hugo.linux
-.hugo_build.lock
-.hugo_cache/
 
 # Personal Note
 AUDIT.md

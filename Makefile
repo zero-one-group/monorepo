@@ -13,7 +13,6 @@ MOCKERY_VERSION   := v3.9.2
 SWAG_VERSION      := v1.16.6
 GOTESTSUM_VERSION := v1.12.3
 
-HUGO     := hugo --config hugo.yaml
 SCAFFOLD := .agents/skills/template-verify/scripts/scaffold.sh
 
 # Limit a target to one project: `make build P=react-app`
@@ -25,7 +24,7 @@ T ?=
 DIR ?=
 
 .PHONY: help setup tools format lint typecheck build test check
-.PHONY: templates templates-check scaffold zip docs docs-serve
+.PHONY: templates templates-check scaffold zip docs docs-serve docs-install
 .PHONY: docker-build docker-run outdated up down
 
 # ─── Setup ────────────────────────────────────────────────────────────────────
@@ -89,11 +88,19 @@ zip: ## Pack the template archives for the docs site
 
 # ─── Docs site ────────────────────────────────────────────────────────────────
 
-docs: zip ## Build the docs site with the archives
-	@$(HUGO) --gc --minify
+docs: zip docs-install ## Build the docs site with the archives
+	@cd docsite && pnpm run typecheck && pnpm run build
+	@test -s docsite/public/templates.json || { echo "docsite/public/templates.json is missing" >&2; exit 1; }
+	@for zip in $$(grep -oE '[a-z-]+\.zip' .moon/workspace.yml); do \
+	  test -s "docsite/public/templates/$$zip" || { echo "docsite/public/templates/$$zip is missing" >&2; exit 1; }; \
+	done
 
-docs-serve: ## Preview the docs site
-	@$(HUGO) server
+docs-serve: docs-install ## Preview the docs site
+	@cd docsite && pnpm run dev
+
+# docsite is a workspace of its own, so `make setup` does not install it
+docs-install:
+	@cd docsite && pnpm install
 
 # ─── Maintenance ──────────────────────────────────────────────────────────────
 

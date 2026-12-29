@@ -32,7 +32,7 @@ folder structures, and example code to get you up and running fast. You can gene
 templates using provided commands, and customize them to fit your needs.
 
 For the full list of available templates, and usage instructions, please refer to the
-[documentation](https://oss.zero-one-group.com/monorepo/available-templates/).
+[documentation](https://oss.zero-one-group.com/monorepo/templates/).
 
 ## Learn More
 
@@ -42,4 +42,4 @@ For complete guides and advanced usage, visit: 👉 [https://oss.zero-one-group.
 
 Contributions are welcome! Please open a pull request or ticket for questions and improvements.
 
-Read the full guidelines at: 👉 [https://oss.zero-one-group.com/monorepo/contribution-guidelines](https://oss.zero-one-group.com/monorepo/contribution-guidelines)
+Read the full guidelines at: 👉 [https://oss.zero-one-group.com/monorepo/maintainers/contributing](https://oss.zero-one-group.com/monorepo/maintainers/contributing)

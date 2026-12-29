@@ -1,0 +1,22 @@
+[
+    { "type": "file", "name": "index", "label": "Overview" },
+    { "type": "divider" },
+    { "type": "section-header", "label": "Start" },
+    "how-it-works",
+    "setup",
+    "repository-layout",
+    "contributing",
+    { "type": "divider" },
+    { "type": "section-header", "label": "Templates" },
+    "change-a-template",
+    "add-a-template",
+    "template-syntax",
+    "verification",
+    { "type": "divider" },
+    { "type": "section-header", "label": "Upkeep" },
+    "dependencies",
+    "docs-site",
+    "pull-requests",
+    "releases",
+    "ai-agents"
+]

@@ -3,9 +3,9 @@ cd "$(dirname "$0")/.." || exit 1
 
 # Define source and destination paths
 SOURCE_DIR="templates"
-DEST_DIR="docsite/static/templates"
+DEST_DIR="docsite/content/public/templates"
 BASE_URL="https://oss.zero-one-group.com/monorepo/templates"
-METADATA_FILE="docsite/static/templates.json"
+METADATA_FILE="docsite/content/public/templates.json"
 
 # Create destination directory if it doesn't exist
 mkdir -p "$DEST_DIR"

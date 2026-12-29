@@ -1,0 +1,521 @@
+@import '@fontsource-variable/figtree/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+/* Black, white, and neutral grays; no hue anywhere. Emphasis comes from weight, inversion, and hairlines. */
+:root {
+  --bp-gray-100: #f5f5f5;
+  --bp-gray-200: #e5e5e5;
+  --bp-gray-300: #d4d4d4;
+  --bp-gray-400: #a3a3a3;
+  --bp-gray-700: #404040;
+  --bp-gray-800: #262626;
+  --bp-gray-900: #171717;
+  --bp-gray-950: #0a0a0a;
+
+  --rp-font-family-base:
+    'Figtree Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --rp-font-family-mono:
+    'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono',
+    monospace;
+
+  --rp-radius: 6px;
+  --rp-radius-small: 4px;
+  --rp-radius-large: 10px;
+  --rp-code-font-size: 0.875rem;
+}
+
+:root,
+html:not(.rp-dark):not(.dark) {
+  --bp-accent: #000000;
+  --bp-accent-hover: var(--bp-gray-800);
+  --bp-on-accent: #ffffff;
+  --bp-focus: #000000;
+  --rp-c-brand: #000000;
+  --rp-c-brand-light: #525252;
+  --rp-c-brand-lighter: #ededed;
+  --rp-c-brand-dark: #000000;
+  --rp-c-brand-darker: #000000;
+  --rp-c-brand-tint: #ededed;
+
+  --rp-c-bg: #ffffff;
+  --rp-c-bg-soft: var(--bp-gray-100);
+  --rp-c-bg-mute: #ededed;
+  --rp-c-bg-alt: #ffffff;
+  --rp-c-divider: var(--bp-gray-300);
+  --rp-c-divider-light: var(--bp-gray-200);
+  --rp-c-text-0: #000000;
+  --rp-c-text-1: var(--bp-gray-900);
+  --rp-c-text-2: #525252;
+  --rp-c-text-3: #666666;
+  --rp-c-text-4: #0000001f;
+  --rp-c-text-code: var(--bp-gray-900);
+  --rp-c-text-code-bg: #ededed;
+  --rp-c-text-code-border: transparent;
+  --rp-c-link: #000000;
+
+  --rp-code-block-color: var(--bp-gray-900);
+  --rp-code-block-bg: var(--bp-gray-100);
+  --rp-code-title-bg: #ededed;
+
+  --shiki-token-keyword: #000000;
+  --shiki-token-string: #525252;
+  --shiki-token-string-expression: #525252;
+  --shiki-token-function: #000000;
+  --shiki-token-constant: #525252;
+  --shiki-token-parameter: var(--bp-gray-900);
+  --shiki-token-comment: #666666;
+  --shiki-token-punctuation: #525252;
+  --shiki-token-link: #000000;
+
+  --rp-container-tip-text: #000000;
+  --rp-container-tip-bg: #ffffff;
+  --rp-container-tip-border: var(--bp-gray-300);
+  --rp-container-tip-code-bg: #ededed;
+  --rp-container-info-text: #000000;
+  --rp-container-info-bg: var(--bp-gray-100);
+  --rp-container-info-border: var(--bp-gray-200);
+  --rp-container-info-code-bg: #ededed;
+  --rp-container-warning-text: #000000;
+  --rp-container-warning-bg: var(--bp-gray-100);
+  --rp-container-warning-border: #666666;
+  --rp-container-warning-code-bg: #ededed;
+  --rp-container-danger-text: #000000;
+  --rp-container-danger-bg: #ededed;
+  --rp-container-danger-border: #000000;
+  --rp-container-danger-code-bg: var(--bp-gray-200);
+}
+
+html.rp-dark,
+html.dark {
+  --bp-accent: #ffffff;
+  --bp-accent-hover: var(--bp-gray-200);
+  --bp-on-accent: var(--bp-gray-950);
+  --bp-focus: #ffffff;
+  --rp-c-brand: #ffffff;
+  --rp-c-brand-light: var(--bp-gray-400);
+  --rp-c-brand-lighter: #212121;
+  --rp-c-brand-dark: #ffffff;
+  --rp-c-brand-darker: #ffffff;
+  --rp-c-brand-tint: #212121;
+
+  --rp-c-bg: var(--bp-gray-950);
+  --rp-c-bg-soft: #141414;
+  --rp-c-bg-mute: #212121;
+  --rp-c-bg-alt: var(--bp-gray-950);
+  --rp-c-divider: var(--bp-gray-700);
+  --rp-c-divider-light: var(--bp-gray-800);
+  --rp-c-text-0: #ffffff;
+  --rp-c-text-1: #ededed;
+  --rp-c-text-2: var(--bp-gray-400);
+  --rp-c-text-3: #8f8f8f;
+  --rp-c-text-4: #ffffff1f;
+  --rp-c-text-code: #ededed;
+  --rp-c-text-code-bg: #212121;
+  --rp-c-text-code-border: transparent;
+  --rp-c-link: #ffffff;
+
+  --rp-code-block-color: #ededed;
+  --rp-code-block-bg: #141414;
+  --rp-code-title-bg: #212121;
+
+  --shiki-token-keyword: #ffffff;
+  --shiki-token-string: var(--bp-gray-400);
+  --shiki-token-string-expression: var(--bp-gray-400);
+  --shiki-token-function: #ffffff;
+  --shiki-token-constant: var(--bp-gray-400);
+  --shiki-token-parameter: #ededed;
+  --shiki-token-comment: #8f8f8f;
+  --shiki-token-punctuation: var(--bp-gray-400);
+  --shiki-token-link: #ffffff;
+
+  --rp-container-tip-text: #ffffff;
+  --rp-container-tip-bg: var(--bp-gray-950);
+  --rp-container-tip-border: var(--bp-gray-700);
+  --rp-container-tip-code-bg: #212121;
+  --rp-container-info-text: #ffffff;
+  --rp-container-info-bg: #141414;
+  --rp-container-info-border: var(--bp-gray-800);
+  --rp-container-info-code-bg: #212121;
+  --rp-container-warning-text: #ffffff;
+  --rp-container-warning-bg: #141414;
+  --rp-container-warning-border: #8f8f8f;
+  --rp-container-warning-code-bg: #212121;
+  --rp-container-danger-text: #ffffff;
+  --rp-container-danger-bg: #212121;
+  --rp-container-danger-border: #ffffff;
+  --rp-container-danger-code-bg: var(--bp-gray-800);
+}
+
+/* Browser surfaces that would otherwise keep default styling. */
+::selection {
+  background: var(--rp-c-text-0);
+  color: var(--rp-c-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--bp-focus);
+  outline-offset: 2px;
+}
+
+input,
+textarea {
+  caret-color: var(--rp-c-brand);
+}
+
+html {
+  scrollbar-color: var(--rp-c-divider) transparent;
+}
+
+/* Docs pages */
+.rp-doc h1,
+.rp-doc h2,
+.rp-doc h3,
+.rp-doc h4 {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.rp-doc h1 {
+  font-size: clamp(2rem, 1.4rem + 2vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+
+.rp-doc h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  margin-top: 3.25rem;
+  margin-bottom: 1rem;
+}
+
+.rp-doc h3 {
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+}
+
+/* The default rule leaves 3rem above and below, which reads as a gap rather than a break. */
+.rp-doc hr {
+  margin: 1.75rem 0;
+}
+
+.rp-doc p,
+.rp-doc li {
+  max-width: 72ch;
+}
+
+/* The wide layout (layout.css) lets the content follow the column: prose, lists, and the text of a callout
+   fill it like the code blocks and tables do. */
+@media (min-width: 1360px) {
+  html[data-layout='wide'][data-sidebar] .rp-doc :is(p, li) {
+    max-width: none;
+  }
+}
+
+.rp-doc a.rp-link:not(.rp-header-anchor) {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--rp-c-link) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.rp-doc a.rp-link:not(.rp-header-anchor):hover {
+  text-decoration-color: currentColor;
+}
+
+.rp-doc a.rp-link[target='_blank']::after {
+  content: none;
+}
+
+/* Inline code sits in the line like a word: JetBrains Mono runs larger than Figtree at the same size,
+   so it is scaled down, and the chip pads sideways only, so it does not push the line apart. */
+/* `html` lifts the rule over Rspress's own, which loads after this file. */
+html .rp-doc :not(pre, .rp-not-doc *) > code {
+  font-size: 0.84em;
+  line-height: 1;
+  padding: 0.12em 0.32em;
+  border-radius: 4px;
+  border-color: transparent;
+  font-variant-ligatures: none;
+  letter-spacing: -0.01em;
+  vertical-align: 0.04em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* In a heading the chip follows the heading's weight and size, without the tint. */
+html .rp-doc :is(h1, h2, h3, h4):not(pre, .rp-not-doc *) > code {
+  font-size: 0.86em;
+  font-weight: inherit;
+  background-color: transparent;
+  padding: 0;
+}
+
+/* A link's code keeps the link color and loses the tint, so it reads as one link. */
+html .rp-doc a:not(pre, .rp-not-doc *) > code {
+  background-color: transparent;
+  padding: 0;
+}
+
+.rp-doc ul > li::marker {
+  color: var(--rp-c-text-3);
+}
+
+.rp-doc th,
+.rp-doc td {
+  font-size: 0.9375rem;
+}
+
+/* A long identifier in a cell wraps instead of stretching the table past its scroll container. */
+.rp-doc table code {
+  overflow-wrap: anywhere;
+}
+
+/* A table with five or more columns keeps readable columns and scrolls sideways on a narrow screen. */
+.rp-doc table:has(th:nth-child(5)) {
+  min-width: 40rem;
+}
+
+.rp-doc table:has(th:nth-child(5)) th,
+.rp-doc table:has(th:nth-child(5)) td {
+  font-size: 0.875rem;
+  vertical-align: top;
+}
+
+/* Code blocks */
+.rp-codeblock {
+  border-radius: var(--rp-radius);
+  margin: 1.25rem 0;
+}
+
+.rp-codeblock__title {
+  font-size: 0.8125rem;
+  padding: 0.5rem 1rem;
+}
+
+.rp-codeblock__content :where(code) {
+  line-height: 1.65;
+  padding: 1rem 0;
+}
+
+/* Each line carries its own side padding (Rspress's .shiki .line), so the pre adds none. That lets a
+   highlighted line be a band across the whole block. */
+.rp-codeblock__content :where(.shiki) {
+  padding-inline: 0;
+}
+
+/* Line-number gutter: a counter on each line, so selecting or copying the code never includes it. */
+.rp-codeblock__content--line-numbers code .line::before {
+  color: var(--rp-c-text-3);
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* Marked lines (`{2,4-6}` in a fence, or the `[!code highlight]` notations): a gray tint, no side stripe. */
+.rp-codeblock .shiki.has-highlighted .line.highlighted:not(.error):not(.warning) {
+  background-color: color-mix(in srgb, var(--rp-c-brand) 14%, transparent);
+  box-shadow: none;
+}
+
+.rp-codeblock .shiki.has-highlighted .line.highlighted.error {
+  background-color: color-mix(in srgb, var(--rp-container-danger-text) 14%, transparent);
+  box-shadow: none;
+}
+
+.rp-codeblock .shiki.has-highlighted .line.highlighted.warning {
+  background-color: color-mix(in srgb, var(--rp-container-warning-text) 16%, transparent);
+  box-shadow: none;
+}
+
+/* The copy check grows in from half size, not from nothing (Rspress starts it at scale 0). */
+.rp-code-button-group__button .rp-code-copy-button__icon--success {
+  transform: translate(-50%, -50%) scale(0.5);
+}
+
+.rp-code-button-group__button.rp-code-copy-button--copied .rp-code-copy-button__icon--success {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Callouts: hairline box, a node marks the title instead of a side stripe. */
+.rp-callout {
+  border-radius: var(--rp-radius);
+  padding: 16px 20px 8px;
+}
+
+.rp-callout__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rp-callout .rp-callout__title::before {
+  position: static;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.rp-callout--note .rp-callout__title::before {
+  background-color: var(--rp-c-text-3);
+}
+
+/* Utility classes shared by the theme chrome. */
+.bp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* External links carry a small arrow-out-of-a-box mark in the nav, footer, and home page. Doc content
+   and the sidebar get the same mark from Rspress's own styles. */
+.bp-external-icon {
+  display: inline-block;
+  flex: none;
+  margin-inline-start: 4px;
+  opacity: 0.65;
+  vertical-align: -0.125em;
+}
+
+/* Edit links open the repository on GitHub; the arrow marks the jump like the other external links. */
+.rp-edit-link[target='_blank']::after {
+  content: '↗';
+  display: inline-block;
+  margin-inline-start: 4px;
+  font-size: 0.8em;
+  transform: translateY(-0.15em);
+}
+
+/* Navigation */
+.rp-nav__title__logo-text,
+.rp-nav__title__text {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+/* Sidebar: labelled groups split by dividers, muted rows, a guide line under each open
+   branch, and a tinted active row with an accent bar. Class names are Rspress 2's. */
+.rp-sidebar-section-header {
+  margin-top: 0;
+  padding: 4px 12px;
+}
+
+.rp-sidebar-section-header__left {
+  color: var(--rp-c-text-0);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.rp-sidebar-divider {
+  margin: 16px 0 12px;
+  border-top-color: var(--rp-c-divider);
+}
+
+.rp-sidebar-item {
+  min-height: 36px;
+  margin-top: 1px;
+  padding: 6px 12px;
+  border-radius: var(--rp-radius);
+  color: var(--rp-c-text-2);
+  font-weight: 400;
+}
+
+.rp-sidebar-item:hover {
+  color: var(--rp-c-text-0);
+  background-color: var(--rp-c-bg-mute);
+}
+
+.rp-sidebar-item--active,
+.rp-sidebar-item--active:hover {
+  color: var(--rp-c-link);
+  background-color: var(--rp-c-brand-tint);
+  font-weight: 500;
+}
+
+.rp-sidebar-item:focus-visible {
+  outline: 2px solid var(--bp-focus);
+  outline-offset: -2px;
+}
+
+.rp-sidebar-item--active::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--rp-c-brand);
+}
+
+/* Nested rows: the bar sits on the guide line, whose x the group sets inline. */
+.rp-sidebar-item.rp-sidebar-item--group-item.rp-sidebar-item--active::before {
+  display: none;
+}
+
+.rp-sidebar-item.rp-sidebar-item--group-item.rp-sidebar-item--active
+  .rp-sidebar-item__left::before {
+  width: 2px;
+  border-radius: 2px;
+  left: -8px;
+}
+
+.rp-sidebar-group__line {
+  background-color: var(--rp-c-divider);
+}
+
+/* Chevron: right when collapsed, down when open (Rspress rotates it inline). */
+.rp-sidebar-item__right svg {
+  width: 16px;
+  height: 16px;
+  color: var(--rp-c-text-3);
+}
+
+.rp-outline__title {
+  font-weight: 600;
+}
+
+/* Primary buttons that Rspress itself renders (search, prev/next) keep the brand fill. */
+.rp-button--brand {
+  background: var(--bp-accent);
+  color: var(--bp-on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* The current search result. Rspress writes white on the brand color, which is white in the dark theme. */
+.rp-suggest-item.rp-suggest-item--current .rp-suggest-item__link {
+  background-color: var(--rp-c-bg-mute);
+}
+
+.rp-suggest-item.rp-suggest-item--current
+  :is(
+    .rp-suggest-item__link,
+    .rp-suggest-item__icon,
+    .rp-suggest-item__statement,
+    .rp-suggest-item__mark
+  ) {
+  color: var(--rp-c-text-0);
+}
+
+.rp-suggest-item.rp-suggest-item--current .rp-suggest-item__title {
+  color: var(--rp-c-text-2);
+}

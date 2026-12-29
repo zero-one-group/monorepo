@@ -1,0 +1,3 @@
+# Makes this folder its own pnpm workspace. New projects do not get the docs site, so its
+# dependencies stay out of the root lockfile.
+packages: []
