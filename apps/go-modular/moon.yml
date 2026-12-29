@@ -178,6 +178,8 @@ tasks:
             cache: false
 
     generate-swagger:
+        # Both run `go mod tidy`, which fails when another one changes go.mod at the same time
+        deps: [tidy]
         script: >
             swag init -o $projectRoot/docs -d cmd,internal,modules --parseDependency
             && swag fmt --dir $projectRoot/docs
