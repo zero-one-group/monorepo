@@ -3,7 +3,7 @@
 @import "./colors.css";
 
 @plugin "tailwindcss-motion";
-@variant dark (&:where([data-theme="dark"] *));
+/* @variant dark (&:where([data-theme="dark"] *)); */
 
 @source "../../../../packages/shared-ui/**/*.{ts,tsx}";
 
@@ -73,8 +73,8 @@
         "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
         "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-mono:
-        ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas,
-        "DejaVu Sans Mono", monospace;
+        ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono",
+        monospace;
 }
 
 @layer base {
