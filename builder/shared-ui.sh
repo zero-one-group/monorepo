@@ -24,6 +24,7 @@ fi
 if [ -d "$TARGET_PATH" ]; then
     rm -rf "$TARGET_PATH/node_modules"
     rm -rf "$TARGET_PATH/storybook-static"
+    rm -f "$TARGET_PATH/.storybook/storybook.lock" # records this repo's own Storybook history
     rm -rf "$TARGET_PATH/dist"
     rm -rf "$TARGET_PATH/build"
     rm -rf "$TARGET_PATH/.DS_Store"
@@ -69,7 +70,12 @@ find "$TARGET_PATH" -type f -name "*.tsx" | while read -r file; do
     mv "$file" "${file%.tsx}.raw.tsx"
 done
 
-# Rename all files *.mdx to *.raw.mdx inside the target directory
+# Rename all files *.mdx to *.raw.mdx inside the target directory, except those with a package name
+# to render, where JSX `={{` is escaped instead
 find "$TARGET_PATH" -type f -name "*.mdx" | while read -r file; do
+    if grep -q "{{ package_name" "$file"; then
+        perl -pi -e 's/=\{\{/={% raw %}{{{% endraw %}/g' "$file"
+        continue
+    fi
     mv "$file" "${file%.mdx}.raw.mdx"
 done

@@ -21,8 +21,8 @@ APPS_DIR="./apps"
 mkdir -p $TEMPLATE_DIR
 
 # Mapping apps dir to template dir (parallel arrays)
-SRC_DIRS=("astro-web" "expo-app" "fastapi-ai" "go-clean" "go-modular" "nextjs-app" "react-app" "strapi-cms")
-TGT_DIRS=("astro" "expo" "fastapi-ai" "go-clean" "go-modular" "nextjs" "react-app" "strapi")
+SRC_DIRS=("astro-web" "expo-app" "fastapi-ai" "go-clean" "go-modular" "nextjs-app" "react-app" "strapi-cms" "tanstack-start")
+TGT_DIRS=("astro" "expo" "fastapi-ai" "go-clean" "go-modular" "nextjs" "react-app" "strapi" "tanstack-start")
 
 echo "Copying template files with mapping and path validation..."
 for i in "${!SRC_DIRS[@]}"; do
@@ -59,8 +59,14 @@ for i in "${!TGT_DIRS[@]}"; do
         rm -rf "$TGT_PATH/.cache"
         rm -rf "$TGT_PATH/.strapi"
         rm -rf "$TGT_PATH/.next"
+        rm -rf "$TGT_PATH/.output"
         rm -rf "$TGT_PATH/.venv"
         rm -rf "$TGT_PATH/.env"
+        rm -rf "$TGT_PATH/tests-results"
+        rm -rf "$TGT_PATH/logs"
+        rm -f "$TGT_PATH/next-env.d.ts" "$TGT_PATH/expo-env.d.ts" "$TGT_PATH/.strapi-updater.json"
+        find "$TGT_PATH" -type d -name "__pycache__" -prune -exec rm -rf {} +
+        find "$TGT_PATH" -type f -name "*.gen.ts" -delete
         find "$TGT_PATH" -type f -name ".DS_Store" -delete
     fi
 done
@@ -76,6 +82,7 @@ bash ./builder/go-modular.sh
 bash ./builder/nextjs-app.sh
 bash ./builder/react-app.sh
 bash ./builder/strapi-cms.sh
+bash ./builder/tanstack-start.sh
 bash ./builder/shared-ui.sh
 echo
 echo "All processes completed successfully."
