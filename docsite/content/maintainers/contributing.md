@@ -39,7 +39,7 @@ The scope is an app, a template, or an area such as `templates`, `docsite`, or `
 
 ## License
 
-The repository has the [MIT license](https://github.com/zero-one-group/monorepo/blob/main/LICENSE), and your contribution is published under it. Do not copy code whose license does not allow that.
+The repository has the [MIT license](https://github.com/zero-one-group/monorepo/blob/main/LICENSE), and your contribution is published under it. The copyright notice names "Zero One Group and contributors", which includes you. Do not copy code whose license does not allow that.
 
 ## Report a bug
 

@@ -46,5 +46,8 @@ Read the full guidelines at: 👉 [https://oss.zero-one-group.com/monorepo/maint
 
 ## License
 
-[MIT](./LICENSE). You may use the templates in commercial and closed-source projects. A project created with
+[MIT](./LICENSE), copyright Zero One Group and
+[contributors](https://github.com/zero-one-group/monorepo/graphs/contributors).
+
+You may use the templates in commercial and closed-source projects. A project created with
 `moci init` does not get the `LICENSE` file, so you choose the license of your own code.

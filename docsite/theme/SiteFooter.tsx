@@ -53,6 +53,12 @@ export function SiteFooter() {
           </a>
           {github ? (
             <>
+              {' '}
+              {t('footerAnd')}{' '}
+              <a href={`${github}/graphs/contributors`} target='_blank' rel='noopener noreferrer'>
+                {t('footerContributors')}
+                <ExternalIndicator />
+              </a>
               . {t('footerLicense')}{' '}
               <a href={`${github}/blob/main/LICENSE`} target='_blank' rel='noopener noreferrer'>
                 MIT

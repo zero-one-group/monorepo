@@ -5,6 +5,12 @@
     "footerNav": {
         "en": "Footer"
     },
+    "footerAnd": {
+        "en": "and"
+    },
+    "footerContributors": {
+        "en": "contributors"
+    },
     "footerLicense": {
         "en": "Licensed under"
     },
