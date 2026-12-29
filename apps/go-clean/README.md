@@ -101,9 +101,9 @@ moon run seed -- {table_name}
 
 #### Running Tests
 
-##### 1. Install mockery (v3.5.1)
+##### 1. Install mockery (v3.9.2)
 
-We use [mockery](https://github.com/vektra/mockery) to generate interface mocks. Make sure you have exactly v3.5.1:
+We use [mockery](https://github.com/vektra/mockery) to generate interface mocks. Make sure you have exactly v3.9.2:
 
 Option A – via moon command: `moon go-clean:install-mockery`
 Option B – via GitHub binary
@@ -112,7 +112,7 @@ Verify you have the right version:
 
 ```bash
 mockery --version
-# ⇒ mockery version 3.5.1
+# ⇒ mockery version 3.9.2
 ```
 
 ##### 2. Run the test suite

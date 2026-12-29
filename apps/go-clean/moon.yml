@@ -76,7 +76,7 @@ tasks:
         command: 'go run ./cmd/ seed'
 
     install-mockery:
-        command: './scripts/install_mockery.sh v3.5.1'
+        command: './scripts/install_mockery.sh v3.9.2'
         options:
             runFromWorkspaceRoot: true
             shell: true

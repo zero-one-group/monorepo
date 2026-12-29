@@ -6,7 +6,7 @@ set -euo pipefail
 # # ------------------------------------------------------------------
 # if [ $# -lt 1 ]; then
 #   echo "Usage: $0 <version> [install_dir]"
-#   echo "Example: $0 v3.5.1 /usr/local/bin"
+#   echo "Example: $0 v3.9.2 /usr/local/bin"
 #   exit 1
 # fi
 

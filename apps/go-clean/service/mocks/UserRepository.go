@@ -18,10 +18,19 @@ func NewUserRepository(t interface {
 	mock.TestingT
 	Cleanup(func())
 }) *UserRepository {
+	if helper, ok := t.(interface{ Helper() }); ok {
+		helper.Helper()
+	}
+
 	mock := &UserRepository{}
 	mock.Mock.Test(t)
 
-	t.Cleanup(func() { mock.AssertExpectations(t) })
+	t.Cleanup(func() {
+		if helper, ok := t.(interface{ Helper() }); ok {
+			helper.Helper()
+		}
+		mock.AssertExpectations(t)
+	})
 
 	return mock
 }
@@ -75,7 +84,7 @@ type UserRepository_CreateUser_Call struct {
 // CreateUser is a helper method to define mock.On call
 //   - ctx context.Context
 //   - user *domain.CreateUserRequest
-func (_e *UserRepository_Expecter) CreateUser(ctx interface{}, user interface{}) *UserRepository_CreateUser_Call {
+func (_e *UserRepository_Expecter) CreateUser(ctx any, user any) *UserRepository_CreateUser_Call {
 	return &UserRepository_CreateUser_Call{Call: _e.mock.On("CreateUser", ctx, user)}
 }
 
@@ -132,7 +141,7 @@ type UserRepository_DeleteUser_Call struct {
 // DeleteUser is a helper method to define mock.On call
 //   - ctx context.Context
 //   - id uuid.UUID
-func (_e *UserRepository_Expecter) DeleteUser(ctx interface{}, id interface{}) *UserRepository_DeleteUser_Call {
+func (_e *UserRepository_Expecter) DeleteUser(ctx any, id any) *UserRepository_DeleteUser_Call {
 	return &UserRepository_DeleteUser_Call{Call: _e.mock.On("DeleteUser", ctx, id)}
 }
 
@@ -200,7 +209,7 @@ type UserRepository_GetUser_Call struct {
 // GetUser is a helper method to define mock.On call
 //   - ctx context.Context
 //   - id uuid.UUID
-func (_e *UserRepository_Expecter) GetUser(ctx interface{}, id interface{}) *UserRepository_GetUser_Call {
+func (_e *UserRepository_Expecter) GetUser(ctx any, id any) *UserRepository_GetUser_Call {
 	return &UserRepository_GetUser_Call{Call: _e.mock.On("GetUser", ctx, id)}
 }
 
@@ -268,7 +277,7 @@ type UserRepository_GetUserList_Call struct {
 // GetUserList is a helper method to define mock.On call
 //   - ctx context.Context
 //   - filter *domain.UserFilter
-func (_e *UserRepository_Expecter) GetUserList(ctx interface{}, filter interface{}) *UserRepository_GetUserList_Call {
+func (_e *UserRepository_Expecter) GetUserList(ctx any, filter any) *UserRepository_GetUserList_Call {
 	return &UserRepository_GetUserList_Call{Call: _e.mock.On("GetUserList", ctx, filter)}
 }
 
@@ -337,7 +346,7 @@ type UserRepository_UpdateUser_Call struct {
 //   - ctx context.Context
 //   - id uuid.UUID
 //   - user *domain.User
-func (_e *UserRepository_Expecter) UpdateUser(ctx interface{}, id interface{}, user interface{}) *UserRepository_UpdateUser_Call {
+func (_e *UserRepository_Expecter) UpdateUser(ctx any, id any, user any) *UserRepository_UpdateUser_Call {
 	return &UserRepository_UpdateUser_Call{Call: _e.mock.On("UpdateUser", ctx, id, user)}
 }
 
