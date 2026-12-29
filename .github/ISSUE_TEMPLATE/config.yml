@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+    - name: Troubleshooting
+      url: https://oss.zero-one-group.com/monorepo/troubleshooting/
+      about: Outdated templates and moon plugin errors are covered here.
