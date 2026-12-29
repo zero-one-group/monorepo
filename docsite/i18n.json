@@ -55,5 +55,14 @@
     },
     "homeCommands": {
         "en": "Commands for a new project"
+    },
+    "homeTemplate": {
+        "en": "Template to start with"
+    },
+    "copyCommand": {
+        "en": "Copy"
+    },
+    "copied": {
+        "en": "Copied"
     }
 }

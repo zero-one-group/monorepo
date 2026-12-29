@@ -2,6 +2,8 @@
    The sections share the header's container through `--bp-gutter` (layout.css). */
 .bp-home {
   --bp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  isolation: isolate;
   overflow-x: clip;
 }
 
@@ -20,25 +22,75 @@
   list-style: none;
 }
 
+/* The dot grid (PageGrid.tsx) covers the upper half of the page and fades out toward its middle. */
+.bp-grid {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: 50%;
+  color: var(--rp-c-text-0);
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / 0.8) 35%, rgb(0 0 0 / 0.25) 75%, transparent);
+}
+
+/* The one line (Thread.tsx): a hairline from the command panel to the guides, and over it the dark part
+   that runs to the picked template. */
+.bp-thread {
+  position: absolute;
+  z-index: -1;
+  width: 1px;
+  background: var(--rp-c-divider-light);
+}
+
+.bp-thread div {
+  width: 100%;
+  height: 100%;
+  background: var(--rp-c-text-0);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
 .bp-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 72px);
-  padding-block: clamp(48px, 8vw, 112px) clamp(48px, 7vw, 96px);
+  gap: clamp(36px, 5vw, 64px);
+  padding-block: clamp(48px, 7vw, 96px) clamp(48px, 6vw, 88px);
+}
+
+/* The headline and what follows from it share a last line. */
+.bp-hero__copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 20px clamp(32px, 5vw, 72px);
 }
 
 .bp-hero__title {
-  font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4rem);
+  font-size: clamp(2.5rem, 1.4rem + 3.8vw, 4.5rem);
   font-weight: 700;
   line-height: 1.04;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
+.bp-living :is(b, i) {
+  font-style: normal;
+  font-weight: inherit;
+}
+
+.bp-living b,
+.bp-living[data-held] {
+  white-space: nowrap;
+}
+
+/* LivingTitle.tsx keeps the line breaks where they were while the letters change width */
+.bp-living [data-break]::before {
+  content: '\a';
+  white-space: pre;
+}
+
 .bp-hero .bp-hero__tagline {
   max-width: 48ch;
-  margin-top: 20px;
   color: var(--rp-c-text-2);
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
   line-height: 1.6;
@@ -49,40 +101,192 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 32px;
+  margin-top: 28px;
 }
 
 /* The commands stand on the opposite of the page: black on the light theme, white on the dark one. */
-.bp-home .bp-commands {
-  display: grid;
-  gap: 18px;
-  padding: clamp(20px, 3vw, 32px);
+.bp-starter {
+  --bp-pad: clamp(16px, 2.4vw, 32px);
+  min-width: 0;
+  overflow: hidden;
   border-radius: 12px;
   background: var(--bp-accent);
   color: var(--bp-on-accent);
 }
 
-.bp-commands li {
-  min-width: 0;
+.bp-starter__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding-inline: var(--bp-pad);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 }
 
-.bp-commands__comment {
-  display: block;
-  margin-bottom: 4px;
-  font-size: 0.8125rem;
+.bp-starter__templates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.bp-starter__templates label {
+  position: relative;
+  cursor: pointer;
+}
+
+.bp-starter__templates input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* Tabs: the line under the picked one sits on the bar's own hairline. */
+.bp-starter__templates span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  margin-inline: -8px;
+  padding-inline: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  opacity: 0.65;
+  transition: opacity 150ms ease;
+}
+
+.bp-starter__templates span::after {
+  position: absolute;
+  inset: auto 8px -1px;
+  height: 2px;
+  background: currentColor;
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.bp-starter__templates input:is(:hover, :checked) + span {
+  opacity: 1;
+}
+
+.bp-starter__templates input:checked + span::after {
+  transform: none;
+}
+
+.bp-starter :is(input:focus-visible + span, button:focus-visible, a:focus-visible) {
+  outline: 2px solid var(--bp-on-accent);
+  outline-offset: -2px;
+}
+
+.bp-starter ol {
+  padding-block: 12px;
+}
+
+/* The columns repeat those of the template list below: what it is, then the thing itself. */
+.bp-starter li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 36px;
+  align-items: center;
+  gap: 0 clamp(16px, 2vw, 32px);
+  min-height: 48px;
+  padding: 6px var(--bp-pad);
+  transition: background-color 150ms ease;
+}
+
+.bp-starter__comment {
+  font-size: 0.875rem;
   opacity: 0.7;
 }
 
-.bp-commands code {
+.bp-starter code {
+  justify-self: start;
   font-family: var(--rp-font-family-mono);
   font-size: 0.9375rem;
   font-variant-ligatures: none;
   overflow-wrap: anywhere;
 }
 
-.bp-commands ::selection {
+.bp-starter ::selection {
   background: var(--bp-on-accent);
   color: var(--bp-accent);
+}
+
+.bp-copy {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rp-radius);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.7;
+  transition:
+    background-color 150ms ease,
+    opacity 150ms ease,
+    transform 160ms var(--bp-ease);
+}
+
+.bp-copy:is(:hover, :focus-visible, [data-copied]) {
+  opacity: 1;
+}
+
+.bp-copy:hover {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.bp-copy:active {
+  transform: scale(0.92);
+}
+
+.bp-copy__idle {
+  transition: opacity 120ms ease;
+}
+
+/* The check draws itself: `pathLength` is 1, so an offset of 1 hides it. */
+.bp-copy__done {
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.bp-copy[data-copied] .bp-copy__idle {
+  opacity: 0;
+}
+
+.bp-copy[data-copied] .bp-copy__done {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+
+.bp-starter__note {
+  font-size: 0.8125rem;
+}
+
+.bp-starter__note a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.bp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .bp-btn {
@@ -113,6 +317,7 @@
 }
 
 .bp-btn--alt {
+  background: var(--rp-c-bg);
   border-color: var(--rp-c-divider);
   color: var(--rp-c-text-1);
 }
@@ -163,7 +368,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   gap: 32px clamp(32px, 5vw, 72px);
-  border-top: 1px solid var(--rp-c-divider-light);
   padding-block: clamp(48px, 6vw, 80px);
 }
 
@@ -208,7 +412,8 @@
 
 .bp-catalog__group a {
   display: grid;
-  grid-template-columns: 10rem minmax(0, 1fr);
+  grid-template-columns: 10rem minmax(0, 1fr) 16px;
+  align-items: center;
   gap: 2px 16px;
   padding: 12px 0;
   color: var(--rp-c-text-2);
@@ -221,9 +426,24 @@
   font-weight: 650;
 }
 
-.bp-catalog__group a:hover strong {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+/* On hover the name steps toward its description and an arrow arrives at the end of the row. */
+.bp-catalog__group :is(strong, svg) {
+  transition:
+    opacity 150ms ease,
+    transform 200ms var(--bp-ease);
+}
+
+.bp-catalog__group svg {
+  color: var(--rp-c-text-0);
+  opacity: 0;
+}
+
+.bp-catalog__group a:is(:hover, :focus-visible) svg {
+  opacity: 1;
+}
+
+.bp-catalog__group a:hover span {
+  color: var(--rp-c-text-1);
 }
 
 /* One panel per audience. The maintainers' panel is the quiet one: most readers are users. */
@@ -240,6 +460,7 @@
   padding: clamp(24px, 3.5vw, 40px);
   border: 1px solid var(--rp-c-divider);
   border-radius: 12px;
+  background: var(--rp-c-bg);
 }
 
 .bp-guides section:first-child {
@@ -277,14 +498,72 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .bp-starter li:hover {
+    background: color-mix(in srgb, currentColor 8%, transparent);
+  }
+
+  /* The copy buttons stay out of the way until the line is in use. */
+  .bp-starter li:not(:hover, :focus-within) .bp-copy:not([data-copied]) {
+    opacity: 0.35;
+  }
+
   .bp-btn:hover svg:not(.bp-external-icon),
   .bp-more:hover svg:not(.bp-external-icon) {
     transform: translateX(2px);
   }
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .bp-catalog__group svg {
+    transform: translateX(-8px);
+  }
+
+  .bp-catalog__group a:hover strong {
+    transform: translateX(4px);
+  }
+
+  .bp-catalog__group a:is(:hover, :focus-visible) svg {
+    transform: none;
+  }
+}
+
+/* The rows hang off the thread, and the picked one is joined to it. */
+@media (min-width: 961px) {
+  .bp-catalog__group li {
+    position: relative;
+  }
+
+  .bp-catalog__group a {
+    padding-left: 28px;
+  }
+
+  .bp-catalog__group li::before {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 18px;
+    height: 1px;
+    background: var(--rp-c-text-0);
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  .bp-catalog__group li[data-linked]::before {
+    transform: none;
+  }
+
+  .bp-catalog__group li[data-linked] span {
+    color: var(--rp-c-text-1);
+  }
+}
+
 @media (max-width: 960px) {
-  .bp-hero,
+  .bp-thread {
+    display: none;
+  }
+
+  .bp-hero__copy,
   .bp-section,
   .bp-guides {
     grid-template-columns: minmax(0, 1fr);
@@ -292,9 +571,57 @@
 }
 
 @media (max-width: 620px) {
+  /* The tabs scroll sideways to the panel's edges instead of wrapping. */
+  .bp-starter__templates {
+    flex: 1 0 calc(100% + 2 * var(--bp-pad));
+    flex-wrap: nowrap;
+    gap: 0 20px;
+    margin-inline: calc(-1 * var(--bp-pad));
+    padding-inline: var(--bp-pad);
+    overflow-x: auto;
+    border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    scrollbar-width: none;
+  }
+
+  .bp-starter__templates span::after {
+    bottom: 0;
+  }
+
+  .bp-starter__templates span {
+    min-height: 48px;
+    white-space: nowrap;
+  }
+
+  .bp-home .bp-starter__note {
+    padding-block: 12px;
+  }
+
+  .bp-starter li {
+    grid-template-columns: minmax(0, 1fr) 36px;
+    padding-block: 8px;
+  }
+
+  .bp-starter__comment {
+    font-size: 0.8125rem;
+  }
+
+  .bp-starter code {
+    grid-row: 2;
+    font-size: 0.875rem;
+  }
+
+  .bp-copy {
+    grid-row: 1 / 3;
+    grid-column: 2;
+  }
+
   .bp-catalog__group,
   .bp-catalog__group a {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bp-catalog__group svg {
+    display: none;
   }
 
   .bp-catalog__group h3 {
@@ -317,7 +644,38 @@
     }
   }
 
-  .bp-commands {
+  .bp-starter {
     animation: bp-uncover 700ms var(--bp-ease) both;
+  }
+
+  /* After a pick, the lines that changed wipe in from the left, like typed commands. */
+  @keyframes bp-swap {
+    from {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0.4;
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  .bp-starter__templates span::after {
+    transition: transform 260ms var(--bp-ease);
+  }
+
+  .bp-catalog__group li::before {
+    transition: transform 280ms var(--bp-ease);
+  }
+
+  .bp-catalog__group span {
+    transition: color 200ms ease;
+  }
+
+  .bp-starter[data-picked] code {
+    animation: bp-swap 320ms var(--bp-ease);
+  }
+
+  .bp-copy[data-copied] .bp-copy__done {
+    transition: stroke-dashoffset 260ms var(--bp-ease);
   }
 }

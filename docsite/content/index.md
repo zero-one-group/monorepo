@@ -9,15 +9,47 @@ home:
     actions:
         - { text: Create a project, link: /guide/quick-start }
         - { text: Browse the templates, link: /templates/ }
-    commands:
-        - comment: Create the workspace
-          command: pnpm dlx moci init my-project
-        - comment: Install the dependencies
-          command: cd my-project && pnpm install
-        - comment: Add an app from a template
-          command: moon generate react-app
-        - comment: Start it
-          command: moon react-app:dev
+    starters:
+        - name: react-app
+          link: /templates/react-app
+          note: More about react-app
+          steps:
+              - &create { comment: Create the workspace, command: pnpm dlx moci init my-project && cd my-project }
+              - { comment: Add an app from a template, command: moon generate react-app }
+              - &install { comment: Install the dependencies, command: pnpm install }
+              - { comment: Start it, command: moon react-app:dev }
+        - name: nextjs
+          link: /templates/nextjs
+          note: More about nextjs
+          steps:
+              - *create
+              - { comment: Add an app from a template, command: moon generate nextjs }
+              - *install
+              - { comment: Start it, command: moon nextjs-app:dev }
+        - name: expo
+          link: /templates/expo
+          note: More about expo
+          steps:
+              - *create
+              - { comment: Add an app from a template, command: moon generate expo }
+              - *install
+              - { comment: Start it, command: moon expo-app:start }
+        - name: go-modular
+          link: /templates/go-modular
+          note: Set up its database first
+          steps:
+              - *create
+              - { comment: Add an app from a template, command: moon generate go-modular }
+              - &services { comment: 'Install, then start PostgreSQL', command: pnpm install && pnpm compose:up }
+              - { comment: Start it, command: moon go-modular:dev }
+        - name: fastapi-ai
+          link: /templates/fastapi-ai
+          note: Set up its database first
+          steps:
+              - *create
+              - { comment: Add an app from a template, command: moon generate fastapi-ai }
+              - *services
+              - { comment: Start it, command: moon fastapi-ai:dev }
     catalog:
         title: Templates
         text: Each one is a working starting point with its own tasks and example configuration. Combine as many as the product needs.
