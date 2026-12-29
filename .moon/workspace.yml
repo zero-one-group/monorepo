@@ -1,15 +1,15 @@
-# https://moonrepo.dev/docs/config/workspace
-# yaml-language-server: $schema=https://moonrepo.dev/schemas/v2/workspace.json
-$schema: 'https://moonrepo.dev/schemas/v2/workspace.json'
+# https://titon.dev/moon/docs/workspace
+# yaml-language-server: $schema=https://titon.dev/schemas/v2/workspace.json
+$schema: 'https://titon.dev/schemas/v2/workspace.json'
 
 # Require a specific version of moon while running commands, otherwise fail.
-versionConstraint: '>=2.5.3'
+versionConstraint: '>=2.6.10'
 
 vcs:
   client: git
   provider: gitlab
   defaultBranch: main
-  # @see: https://moonrepo.dev/docs/config/workspace#hooks
+  # @see: https://titon.dev/moon/docs/guides/vcs-hooks
   hooks:
     pre-commit:
       - moon run :lint --affected --status=staged
@@ -44,7 +44,7 @@ projects:
     - 'packages/*'
 
 # Monorepo package templates to use when generating new projects.
-# @see: https://moonrepo.dev/docs/config/workspace#templates
+# @see: https://titon.dev/moon/docs/guides/codegen
 generator:
   templates:
     - 'https://oss.zero-one-group.com/monorepo/templates/ansible.zip'
