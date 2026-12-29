@@ -9,10 +9,10 @@ Getting started with a new project in the monorepo is straightforward. We provid
 
 Before you begin, ensure you have the following installed:
 
-- **Node.js**: Version 22.19 or later (managed via moon).
-- **pnpm**: Version 10.18.0 or later.
+- **Node.js**: Version 24.24 or later (managed via moon).
+- **pnpm**: Version 11.29.1 or later.
 - **Docker**: For running containerized services.
-- **Moonrepo**: The build system and task runner.
+- **Moon**: Version 2.6.10 or later, the build system and task runner. If it fails to download plugins, see [Troubleshooting]({{< ref "troubleshooting.md" >}}).
 
 ## 1. Initialize a New Monorepo
 
@@ -22,7 +22,7 @@ If you are setting up a brand new monorepo instance, use the `moci` tool to init
 pnpm dlx moci init <project-name>
 ```
 
-This command will set up the necessary configuration files and directory structure for a moonrepo-powered workspace.
+This command will set up the necessary configuration files and directory structure for a Moon-powered workspace.
 
 ## 2. Generate an Application
 

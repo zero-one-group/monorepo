@@ -43,3 +43,26 @@ cat ~/.moon/templates/archive/oss.zero-one-group.com/<template>/.installed-at
 
 If `last_updated` is newer than your stamp, clear the cache and re-run
 `moon generate`.
+
+## moon fails with `Failed to load plugin from ghcr.io/moonrepo/...`
+
+**Symptom:** any `moon` or `proto` command fails with `Not authorized` while
+downloading a plugin, usually on a new machine or in CI.
+
+**Cause:** moonrepo is now [Titon](https://titon.dev/blog/titon-github-rename).
+The container images moved to `ghcr.io/titon` and GitHub does not redirect the
+old location. moon 2.6.10 and older still use the old one by default.
+
+**Fix:** point both tools to the new namespace, for example in your shell
+profile. The Dockerfiles and CI templates in this repository already do this.
+
+```bash
+export MOON_BUILTIN_REGISTRY_NAMESPACE=titon
+export PROTO_BUILTIN_REGISTRY_NAMESPACE=titon
+```
+
+This needs moon 2.5.6+ and proto 0.58.2+. Upgrade an older proto with:
+
+```bash
+PROTO_PLUGINS_USE_URL_DIST=true proto upgrade
+```

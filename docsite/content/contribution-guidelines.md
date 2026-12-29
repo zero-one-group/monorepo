@@ -36,9 +36,9 @@ Before you begin, ensure you have the following installed:
 
 *   **Node.js** (LTS version recommended)
 *   **pnpm**
-*   **moon** (install globally as recommended by moonrepo):
+*   **moon** (install globally as recommended by Moon):
     ```bash
-    pnpm install -g @moonrepo/cli
+    curl -fsSL https://titon.dev/install/moon.sh | bash
     ```
 *   **Go** (if you're working on Go applications)
 *   **uv** (if you're working on Python applications)
@@ -94,7 +94,7 @@ After development in `apps/` is complete and the application is stable and ready
 To establish a new template, manually initialize the desired project within the `apps/` directory. Once the project is considered stable and ready as a template, migrate the code to a dedicated template folder following the established naming conventions (e.g., `template-{app-name}`).
 
 Helpful Resource:
-* [moonrepo Toolchain Configuration](https://moonrepo.dev/docs/config/toolchain)
+* [Moon Toolchain Configuration](https://titon.dev/moon/docs/toolchain)
 
 ### Contributing to an Existing Template
 
@@ -140,7 +140,7 @@ tasks:
       - 'go.sum'
 ```
 
-*   Detailed link for moon project configuration: [https://moonrepo.dev/docs/config/project](https://moonrepo.dev/docs/config/project)
+*   Detailed link for moon project configuration: [https://titon.dev/moon/docs/project](https://titon.dev/moon/docs/project)
 
 ---
 
@@ -183,5 +183,5 @@ If you have any questions, encounter issues, or need clarification on any aspect
 ## 8. Related Helpful Links
 
 *   **Zero One Group Monorepo Main README:** [https://github.com/zero-one-group/monorepo?tab=readme-ov-file](https://github.com/zero-one-group/monorepo?tab=readme-ov-file)
-*   **moonrepo Documentation:** [https://moonrepo.dev/docs/](https://moonrepo.dev/docs/)
-*   **moonrepo Tasks Documentation:** [https://moonrepo.dev/docs/run-task](https://moonrepo.dev/docs/run-task)
+*   **Moon Documentation:** [https://titon.dev/moon/docs](https://titon.dev/moon/docs)
+*   **Moon Tasks Documentation:** [https://titon.dev/moon/docs/start/run](https://titon.dev/moon/docs/start/run)
