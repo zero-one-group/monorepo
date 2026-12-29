@@ -37,6 +37,10 @@ fix(react-app): keep the port in the preview server
 
 The scope is an app, a template, or an area such as `templates`, `docsite`, or `deps`. Commit a source together with its regenerated template.
 
+## License
+
+The repository has the [MIT license](https://github.com/zero-one-group/monorepo/blob/main/LICENSE), and your contribution is published under it. The copyright notice names "Zero One Group and contributors", which includes you. Do not copy code whose license does not allow that.
+
 ## Report a bug
 
 Say which template it is, when you generated it, and what you ran. First [clear the template cache](/guide/troubleshooting#outdated-template): many reports are about an archive that is out of date.

@@ -9,6 +9,7 @@
             "apps",
             "builder",
             "docsite",
+            "LICENSE",
             "Makefile",
             "packages",
             "pnpm-lock.yaml",

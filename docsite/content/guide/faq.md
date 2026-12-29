@@ -35,6 +35,12 @@ The tasks are ordinary commands, so you can run `pnpm dev` in the folder of the 
 
 Not without changing the workspace. moon, the Dockerfiles, and the package definitions expect pnpm.
 
+## May I use it for commercial work?
+
+Yes. The monorepo has the [MIT license](https://github.com/zero-one-group/monorepo/blob/main/LICENSE), which allows commercial and closed-source use. Keep the license text when you publish the templates themselves, or a large part of them.
+
+`moci init` does not copy the `LICENSE` file, because it would put your own code under the MIT license too. Add the license you want for your project.
+
 ## Something is wrong in a template
 
 Open an [issue](https://github.com/zero-one-group/monorepo/issues), or [fix it](/maintainers/contributing).

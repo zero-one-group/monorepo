@@ -16,6 +16,7 @@ description: What each folder of the monorepo repository is for, and whether new
 | `.github/`                                         | CI, publishing, issue and pull request forms | No              |
 | `.agents/`, `.claude/`, `AGENTS.md`                | [Files for agents](/maintainers/ai-agents)   | No              |
 | `Makefile`                                         | Commands for maintainers                     | No              |
+| `LICENSE`                                          | The MIT license of this repository           | No              |
 | `degit.json`                                       | The list of what a new project does not get  | See the file    |
 | `.moon/`                                           | Workspace, tool versions, shared tasks       | Yes             |
 | `compose.yaml`, `docker/`                          | Local services                               | Yes             |
