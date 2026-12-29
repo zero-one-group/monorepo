@@ -5,6 +5,9 @@
     "footerNav": {
         "en": "Footer"
     },
+    "footerLicense": {
+        "en": "Licensed under"
+    },
     "footerGithub": {
         "en": "GitHub"
     },

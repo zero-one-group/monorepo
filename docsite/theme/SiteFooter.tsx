@@ -51,6 +51,15 @@ export function SiteFooter() {
             Zero One Group
             <ExternalIndicator />
           </a>
+          {github ? (
+            <>
+              . {t('footerLicense')}{' '}
+              <a href={`${github}/blob/main/LICENSE`} target='_blank' rel='noopener noreferrer'>
+                MIT
+                <ExternalIndicator />
+              </a>
+            </>
+          ) : null}
         </p>
       </div>
     </footer>

@@ -43,3 +43,8 @@ For complete guides and advanced usage, visit: 👉 [https://oss.zero-one-group.
 Contributions are welcome! Please open a pull request or ticket for questions and improvements.
 
 Read the full guidelines at: 👉 [https://oss.zero-one-group.com/monorepo/maintainers/contributing](https://oss.zero-one-group.com/monorepo/maintainers/contributing)
+
+## License
+
+[MIT](./LICENSE). You may use the templates in commercial and closed-source projects. A project created with
+`moci init` does not get the `LICENSE` file, so you choose the license of your own code.
