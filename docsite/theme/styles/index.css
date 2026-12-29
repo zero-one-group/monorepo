@@ -500,3 +500,22 @@ html .rp-doc a:not(pre, .rp-not-doc *) > code {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* The current search result. Rspress writes white on the brand color, which is white in the dark theme. */
+.rp-suggest-item.rp-suggest-item--current .rp-suggest-item__link {
+  background-color: var(--rp-c-bg-mute);
+}
+
+.rp-suggest-item.rp-suggest-item--current
+  :is(
+    .rp-suggest-item__link,
+    .rp-suggest-item__icon,
+    .rp-suggest-item__statement,
+    .rp-suggest-item__mark
+  ) {
+  color: var(--rp-c-text-0);
+}
+
+.rp-suggest-item.rp-suggest-item--current .rp-suggest-item__title {
+  color: var(--rp-c-text-2);
+}
