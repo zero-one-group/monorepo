@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 # Arguments with default value (for build).
-ARG MOON_VERSION=2.5.3
+ARG MOON_VERSION=2.6.10
 ARG NODE_VERSION=24
 ARG DISTROLESS_TAG=nonroot
 
@@ -9,6 +9,10 @@ ARG DISTROLESS_TAG=nonroot
 # Base image with pnpm package manager.
 # -----------------------------------------------------------------------------
 FROM node:${NODE_VERSION}-trixie-slim AS base
+# Re-declare the global ARG, otherwise it is empty in this stage and the latest version is installed
+ARG MOON_VERSION
+# moon <= 2.6.10 pulls its plugins from ghcr.io/moonrepo, which is gone since the rename to Titon
+ENV MOON_BUILTIN_REGISTRY_NAMESPACE=titon PROTO_BUILTIN_REGISTRY_NAMESPACE=titon
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 COREPACK_INTEGRITY_KEYS=0 DO_NOT_TRACK=1
 ENV NODE_VERSION=$NODE_VERSION PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=true PNPM_HOME="/pnpm"
 ENV CI=true MOON_TOOLCHAIN_FORCE_GLOBALS=1 MOON_INSTALL_DIR="/usr/bin"
@@ -39,7 +43,7 @@ RUN set -eux; \
     chmod +x /usr/bin/tini
 
 # Install Moon CLI
-RUN bash -c 'bash <(curl -fsSL https://moonrepo.dev/install/moon.sh) "$MOON_VERSION"'
+RUN bash -c 'bash <(curl -fsSL https://titon.dev/install/moon.sh) "$MOON_VERSION"'
 
 WORKDIR /srv
 
@@ -65,42 +69,16 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store moon docker setup
 COPY --from=skeleton /srv/.moon/docker/sources .
 COPY --from=skeleton /srv/.npmrc .
 
-# Build the application and prune the workspace (optional).
+# Build the application.
 RUN --mount=type=cache,id=pnpm,target=/pnpm/store moon run tanstack-start:build
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store moon docker prune
-
-# -----------------------------------------------------------------------------
-# Cleanup the builder stage and create production node_modules.
-# -----------------------------------------------------------------------------
-FROM base AS pruner
-
-# Copy global dependencies from builder stage
-COPY --from=builder /srv/node_modules /srv/node_modules
-COPY --from=builder /srv/package.json /srv/package.json
-COPY --from=builder /srv/pnpm-lock.yaml /srv/pnpm-lock.yaml
-# Workspace file carries `minimumReleaseAge: 0`; without it the pruner falls
-# back to pnpm 10's global default (1 day) and rejects freshly-published
-# packages (e.g. Expo SDK 57) recorded in the lockfile.
-COPY --from=builder /srv/pnpm-workspace.yaml /srv/pnpm-workspace.yaml
-
-# Only copy required files from builder stage
-COPY --from=builder /srv/apps/tanstack-start/node_modules /srv/apps/tanstack-start/node_modules
-COPY --from=builder /srv/apps/tanstack-start/package.json /srv/apps/tanstack-start/package.json
-COPY --from=builder /srv/apps/tanstack-start/.output /srv/apps/tanstack-start/.output
-
-# Cleanup unnecessary files and keep production dependencies only.
-RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --prod \
-    --frozen-lockfile --ignore-scripts && pnpm prune --prod \
-    --ignore-scripts && pnpm dlx clean-modules clean --yes \
-    "!**/sharp/**" "!**/@repo/**"
 
 # -----------------------------------------------------------------------------
 # Production image (runner).
 # -----------------------------------------------------------------------------
 FROM gcr.io/distroless/nodejs${NODE_VERSION}-debian13:${DISTROLESS_TAG} AS runner
 
-# Copy build output files and required binaries from previous stage
-COPY --from=pruner --chown=nonroot:nonroot /srv /srv
+# Nitro bundles the production dependencies into `.output`, so node_modules is not needed
+COPY --from=builder --chown=nonroot:nonroot /srv/apps/tanstack-start/.output /srv/apps/tanstack-start/.output
 COPY --from=base /usr/bin/tini /usr/bin/tini
 
 # Define the host and port to listen on.
