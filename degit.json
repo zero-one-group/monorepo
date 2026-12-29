@@ -2,18 +2,22 @@
     {
         "action": "remove",
         "files": [
+            ".agents",
+            ".claude",
             ".github",
+            "AGENTS.md",
             "apps",
             "builder",
             "docsite",
             "go.mod",
             "go.sum",
             "hugo.yaml",
-            "makezip.sh",
+            "Makefile",
             "packages",
             "pnpm-lock.yaml",
-            "build-templates.sh",
             "README.md",
+            "scripts/_makezip.sh",
+            "scripts/_templates.sh",
             "templates"
         ]
     }
