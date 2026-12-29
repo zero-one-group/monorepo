@@ -101,7 +101,8 @@ export const DatePickerWithForm: StoryObj = {
                       selected={field.value}
                       onSelect={field.onChange}
                       disabled={(date) => date > new Date() || date < new Date('1900-01-01')}
-                      initialFocus
+                      // oxlint-disable-next-line jsx-a11y/no-autofocus -- moves focus into the dialog, as DayPicker recommends
+                      autoFocus
                     />
                   </PopoverContent>
                 </Popover>

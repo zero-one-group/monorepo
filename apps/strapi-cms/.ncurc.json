@@ -8,5 +8,13 @@
     "install": "never",
     "packageManager": "pnpm",
     "silent": false,
-    "reject": ["@types/react-dom", "@types/react", "react-dom", "react-router-dom", "react", "vite"]
+    "reject": [
+        "@types/react-dom",
+        "@types/react",
+        "react-dom",
+        "react-router-dom",
+        "react",
+        "typescript",
+        "vite"
+    ]
 }

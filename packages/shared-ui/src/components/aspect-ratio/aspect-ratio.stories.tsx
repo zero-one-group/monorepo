@@ -9,7 +9,7 @@ const meta: Meta = {
     ratio: {
       control: { type: 'number' },
       description: 'The desired aspect ratio',
-      defaultValue: 16 / 9,
+      table: { defaultValue: { summary: '16 / 9' } },
     },
   },
 }

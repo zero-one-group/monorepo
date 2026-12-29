@@ -4,15 +4,18 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
     plugins: [react()],
+    resolve: { tsconfigPaths: true },
     test: {
         environment: 'happy-dom',
         exclude: ['node_modules', 'tests-e2e'],
-        reporters: isCI ? ['html', 'github-actions'] : ['html', 'default'],
+        reporters: [
+            ['html', { outputDir: './tests-results' }],
+            isCI ? 'github-actions' : 'default',
+        ],
         include: ['./tests/**/*.{test,spec}.{ts,tsx}'],
         setupFiles: ['./tests/setup-client.ts'],
         outputFile: {
             json: './tests-results/vitest-results.json',
-            html: './tests-results/index.html',
         },
         coverage: {
             provider: 'v8',
