@@ -11,6 +11,8 @@ _data/
 .wrangler
 .cache
 .github
+.agents
+.claude
 .husky
 .strapi
 .astro/
@@ -18,6 +20,7 @@ _data/
 .tmp/
 .unikraft
 .vscode
+.zed
 .DS_Store
 .DS_Store?
 .dockerignore

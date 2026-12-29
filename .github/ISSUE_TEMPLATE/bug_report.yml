@@ -1,0 +1,60 @@
+name: 🐛 Bug report
+description: A template, a generated project, or the docs do not work as expected.
+title: '[Bug]: '
+labels: [bug]
+body:
+    - type: dropdown
+      id: area
+      attributes:
+          label: Area
+          options:
+              - A template or a project generated from it
+              - Project setup (`moci init`, `moon generate`)
+              - This repository (apps, packages, build scripts, CI)
+              - Documentation
+      validations:
+          required: true
+
+    - type: input
+      id: template
+      attributes:
+          label: Template
+          description: Leave empty if it is not about one template.
+          placeholder: react-app
+
+    - type: textarea
+      id: actual
+      attributes:
+          label: What happened
+          description: What you saw and what you expected. Include the exact error message, without secrets or client data.
+      validations:
+          required: true
+
+    - type: textarea
+      id: reproduce
+      attributes:
+          label: Steps to reproduce
+          description: |
+              Start from a new project if you can. moon keeps old templates in `~/.moon/templates/archive`: delete that folder and generate again before you report.
+          placeholder: |
+              1. pnpm dlx moci init demo
+              2. moon generate react-app
+              3. ...
+      validations:
+          required: true
+
+    - type: textarea
+      id: environment
+      attributes:
+          label: Environment
+          value: |
+              - OS:
+              - moon (`moon --version`):
+              - Node.js and pnpm:
+              - Project generated on (date):
+
+    - type: textarea
+      id: notes
+      attributes:
+          label: Anything else
+          description: Logs, screenshots, a suspected cause, or a workaround.

@@ -1,19 +1,38 @@
+<!-- Title: `type(scope): what changed`, for example `fix(react-app): keep the port in the preview server`. Delete sections that do not apply. -->
+
 ## Description 📋
 
-Please include a summary of the changes made in this PR and provide any context necessary for the change.
-Fixes # (issues)
+<!-- What this changes and the problem it solves. -->
+
+Closes #
 
 ## Type of change 🤔
 
-Please tick any that are relevant to this PR and remove any that aren't.
-
-- [ ] Bugfix (non breaking change which resolve an issue)
+- [ ] Bugfix (non breaking change which resolves an issue)
 - [ ] Feature (non breaking change which adds functionality)
-- [ ] Breaking Change (a change which would cause existing functionality to not work as expected)
-- [ ] Documentation (a change to documentation)
+- [ ] Breaking change (existing projects have to do something)
+- [ ] Documentation, tooling, or CI
+
+## Templates affected
+
+<!-- Names under `templates/`, or "None". -->
+
+## How it was tested
+
+<!-- Commands and their results, and what you checked by hand. Say what was not tested. -->
+
+- [ ] `make check`
+- [ ] Tests of the changed projects
+- [ ] `make templates` leaves no further changes
+- [ ] The affected templates were generated and built (`make scaffold DIR=<empty-dir> T="<template>"`)
+
+## Breaking changes and migration
+
+<!-- What an existing project has to change. Write "None" if nothing. -->
 
 ## Submission checklist ✅
 
 - [ ] I have performed a self review of my changes
+- [ ] I changed the source in `apps/` or `packages/`, not the generated template
 - [ ] I have updated the documentation where relevant
-- [ ] My changes are well written and all ci is passing
+- [ ] There are no secrets, client names, or internal hosts in the diff

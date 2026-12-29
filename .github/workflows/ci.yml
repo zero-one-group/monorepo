@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+
+# Repeats the rows marked CI in .agents/skills/template-verify/references/checklist.md.
+name: CI
+
+on:
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+
+defaults:
+    run:
+        shell: bash
+
+env:
+    HUGO_VERSION: 0.173.2
+
+jobs:
+    verify:
+        name: Lint, typecheck, build, test
+        runs-on: ubuntu-latest
+        timeout-minutes: 45
+        services:
+            postgres:
+                image: postgres:18-alpine
+                env:
+                    # Matches DATABASE_URL in apps/go-clean/.env.example
+                    POSTGRES_PASSWORD: securedb
+                ports:
+                    - 5432:5432
+                options: >-
+                    --health-cmd "pg_isready -U postgres"
+                    --health-interval 5s
+                    --health-timeout 5s
+                    --health-retries 10
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            - name: Set up the toolchain
+              uses: ./.github/setup-sdk
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            # Puts the binaries of `make tools` on PATH, built with the Go version of the apps
+            - name: Set up Go
+              uses: actions/setup-go@v7
+              with:
+                  go-version-file: go.mod
+                  cache-dependency-path: '**/go.sum'
+
+            - name: Install Go tools
+              run: make tools
+
+            - name: Lint
+              run: make lint
+
+            - name: Require lint to change nothing
+              run: git diff --exit-code
+
+            - name: Typecheck
+              run: make typecheck
+
+            - name: Build
+              run: make build
+
+            - name: Install the Python app
+              run: moon run fastapi-ai:sync
+
+            - name: Test the JavaScript apps
+              run: moon run expo-app:test nextjs-app:test react-app:test tanstack-start:test
+
+            - name: Test go-modular
+              run: make test P=go-modular
+
+            - name: Test go-clean
+              run: |
+                  cp apps/go-clean/.env.example apps/go-clean/.env
+                  moon run go-clean:migration-up
+                  make test P=go-clean
+
+    templates:
+        name: Templates match their sources
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+              with:
+                  persist-credentials: false
+
+            - name: Set up the toolchain
+              uses: ./.github/setup-sdk
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Regenerate the templates and compare
+              run: make templates-check
+
+    docs:
+        name: Archives and docs site
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v7
+              with:
+                  # Hugo reads page dates from the history
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            - name: Install Hugo
+              run: |
+                  curl -fsSLO "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+                  mkdir -p "${HOME}/.local/hugo"
+                  tar -C "${HOME}/.local/hugo" -xf "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+                  rm "hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+                  echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
+
+            - name: Build the archives and the site
+              run: make docs

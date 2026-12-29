@@ -96,7 +96,7 @@ jobs:
 
             - name: Build the site
               run: |
-                  bash ./makezip.sh
+                  bash ./scripts/_makezip.sh
                   hugo --config hugo.yaml --gc --minify \
                     --cacheDir "${{ runner.temp }}/hugo_cache" \
                     --baseURL "${{ steps.pages.outputs.base_url }}/"

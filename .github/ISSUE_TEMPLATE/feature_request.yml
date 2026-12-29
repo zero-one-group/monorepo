@@ -1,0 +1,44 @@
+name: ✨ Feature or template request
+description: Suggest an improvement, a new template, or a new stack.
+title: '[Feature]: '
+labels: [enhancement]
+body:
+    - type: dropdown
+      id: kind
+      attributes:
+          label: Kind
+          options:
+              - Improve an existing template
+              - New template or stack
+              - Tooling, CI, or documentation
+      validations:
+          required: true
+
+    - type: textarea
+      id: problem
+      attributes:
+          label: The problem
+          description: What you are trying to do, for which kind of project, and what gets in the way today.
+      validations:
+          required: true
+
+    - type: textarea
+      id: solution
+      attributes:
+          label: Proposed solution
+          description: For a new template, name the framework and main libraries, and who can help maintain it.
+      validations:
+          required: true
+
+    - type: textarea
+      id: acceptance
+      attributes:
+          label: Done when
+          description: One checkable line each.
+          placeholder: |
+              - [ ] `moon generate ...` creates a project that ...
+
+    - type: textarea
+      id: alternatives
+      attributes:
+          label: Alternatives considered
