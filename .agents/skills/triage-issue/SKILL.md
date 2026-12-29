@@ -28,7 +28,7 @@ Read what it links to, and open its screenshots.
 
 - **Type**: bug, feature, new template, docs, question.
 - **Area**: the source or template (`shape.md`, "Sources and templates"), the build scripts, scaffolding (`moci`, `degit.json`), the docs site, or CI.
-- **Where it shows**: in this repository, or only in a generated project. For the second, work out the archive date: moon caches archives in `~/.moon/templates/archive`, and a stale cache explains many reports (`docsite/content/troubleshooting.md`).
+- **Where it shows**: in this repository, or only in a generated project. For the second, work out the archive date: moon caches archives in `~/.moon/templates/archive`, and a stale cache explains many reports (`docsite/content/guide/troubleshooting.md`).
 - **Impact**: blocker, major, or minor.
 
 ## 3. Prior work

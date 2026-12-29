@@ -38,15 +38,21 @@ App templates use `package_name`, `package_description`, and `port_number`; dest
 
 | A change to…                            | updates                                                                     |
 | --------------------------------------- | --------------------------------------------------------------------------- |
-| The template list                       | `docsite/content/available-templates.md`, `.moon/workspace.yml`, `shape.md` |
-| A tool version a user installs          | `docsite/content/create-new-project.md`                                     |
-| Something users trip over               | `docsite/content/troubleshooting.md`                                        |
-| How to contribute                       | `docsite/content/contribution-guidelines.md`                                |
+| The template list                       | `docsite/content/index.md`, `docsite/content/templates/`, `docsite/content/maintainers/how-it-works.md`, `.moon/workspace.yml`, `shape.md` |
+| A template's port, tasks, or variables  | `docsite/content/templates/<name>.md` |
+| A published page's address              | `redirects` in `docsite/rspress.config.ts` |
+| A tool version a user installs          | `docsite/content/guide/quick-start.md`                                     |
+| Something users trip over               | `docsite/content/guide/troubleshooting.md`                                        |
+| How to contribute                       | `docsite/content/maintainers/`                                |
 | An app's commands or setup              | that app's `README.md`, then regenerate                                     |
 | A path, command, or gate                | `shape.md`                                                                  |
 | A contract or trap                      | this file                                                                   |
 | A decision and what it rejected         | `architecture.md`                                                           |
 | A breaking change for existing projects | the pull request body, under "Breaking changes and migration"               |
+
+## Published addresses
+
+`/monorepo/templates/<name>.zip` and `/monorepo/templates.json` are an interface: the `.moon/workspace.yml` of every generated project downloads from there. `make docs` fails when an archive listed in `.moon/workspace.yml` is not in the output. Never move them, and keep a redirect for every page that moves.
 
 ## Security
 

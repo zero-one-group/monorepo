@@ -2,6 +2,16 @@
 
 Decisions that a reader cannot recover from the code. Newest first. A decision that replaces another names it.
 
+## The docs site uses Rspress in its own workspace (2026-12-29)
+
+`docsite/` is built with Rspress and a theme that started from Blankpress. It has its own `pnpm-workspace.yaml` and lockfile, and it is not a moon project.
+
+A package of the root workspace would put the site's dependencies into the root lockfile and its config into `pnpm-workspace.yaml`, which new projects receive. Search is part of the build, and each page also exists as Markdown for agents (`llms.txt`).
+
+Cost: one more lockfile to update, and `make docs` installs it separately.
+
+Rejected: Hugo, which needed a Go module and Dart Sass in the root for one site, and layouts that nobody maintained.
+
 ## Agent files stay out of scaffolded projects (2026-12-29)
 
 `AGENTS.md`, `.agents/`, `.claude/`, and the `Makefile` are for maintaining the templates, so `degit.json` removes them in `moci init`. Editor settings stay, because they help in any project.

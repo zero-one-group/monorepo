@@ -11,10 +11,10 @@ The repository's layout, commands, and gates.
 | `templates/`                        | What `moon generate` uses: generated from the sources, or hand-written                |
 | `builder/*.sh`                      | One script per generated template: turns the copied source into a template            |
 | `scripts/_templates.sh`             | Formats the tree, copies every source into `templates/`, runs the builders            |
-| `scripts/_makezip.sh`               | Packs `templates/*` into `docsite/static/templates/*.zip` and writes `templates.json` |
+| `scripts/_makezip.sh`               | Packs `templates/*` into `docsite/content/public/`, with `templates.json`             |
 | `Makefile`                          | Maintainer tasks; wraps the scripts and moon                                          |
 | `degit.json`                        | What `moci init` deletes from a new project                                           |
-| `docsite/`, `hugo.yaml`             | The Hugo documentation site                                                           |
+| `docsite/`                          | The Rspress documentation site: a pnpm workspace of its own, with its own lockfile    |
 | `compose.yaml`, `docker/`           | Local services (`pnpm compose:up`) and container configs                              |
 | `.moon/`                            | moon workspace, toolchain versions, inherited tasks                                   |
 | `.agents/`, `.claude/`, `AGENTS.md` | Agent docs, skills, and settings for maintainers                                      |
@@ -81,7 +81,7 @@ Run the rows a change touches. The full list, for repository-wide changes, is `.
 | `.moon/`, `pnpm-workspace.yaml`, lockfile      | The full checklist                                                       |
 | A Dockerfile                                   | `make docker-build P=<project>`, then start the image and request a page |
 | `degit.json`, a new root file                  | `make scaffold`, then read the file list of the workspace                |
-| `docsite/`, `hugo.yaml`, `scripts/_makezip.sh` | `make docs`                                                              |
+| `docsite/`, `scripts/_makezip.sh`              | `make docs`                                                              |
 
 Test tasks: `nextjs-app`, `react-app`, `tanstack-start`, and `expo-app` need nothing. `go-modular` starts its own containers (Docker). `fastapi-ai` and `astro-web` have no test task. `go-clean` has an end-to-end test that needs a migrated PostgreSQL and `apps/go-clean/.env`; point `DATABASE_URL` at a throwaway container, never at a database you did not create.
 

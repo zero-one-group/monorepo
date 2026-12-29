@@ -23,7 +23,7 @@ Search the issues and open pull requests first; someone may have started. Then s
 - Framework, router, styling, data, and test libraries. Default to what the sibling templates use.
 - The default name and port. The port must be unused: check `port_number` in `templates/*/template.yml`.
 - Whether it uses `@repo/shared-ui` or an existing service in `compose.yaml`.
-- Who maintains it (`docsite/content/contribution-guidelines.md`, "Seeking Help").
+- Who maintains it (`docsite/content/maintainers/index.md`, "Ask").
 
 ## 2. Build the source (`app`, `package`)
 
@@ -59,7 +59,7 @@ For `infra`, write `templates/<name>/` directly with `template.yml` (destination
 
 - `.moon/workspace.yml`: the archive URL under `generator.templates`.
 - `.claude/settings.json` (deny) and `.vscode/settings.json` (`files.readonlyInclude`): the generated folder.
-- `docsite/content/available-templates.md`: the entry, in the right section.
+- `docsite/content/templates/`: a page, and entries in `index.md` and `_meta.json`; also `docsite/content/index.md` (home page) and `maintainers/how-it-works.md` (source map).
 - `.agents/docs/shape.md`: the source map or the hand-written list.
 - `.agents/skills/template-verify/references/checklist.md`: a row for each of its tasks.
 - `.github/workflows/ci.yml`: a tool or a service its tests need.

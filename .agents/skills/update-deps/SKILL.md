@@ -16,11 +16,11 @@ argument-hint: '[all | npm | go | python | toolchain | actions] [<project>] [maj
 | Argument    | Updates                                                                       |
 | ----------- | ----------------------------------------------------------------------------- |
 | `all`, none | Every area below                                                              |
-| `npm`       | `package.json` files and the catalog in `pnpm-workspace.yaml`                 |
+| `npm`       | `package.json` files, the catalog in `pnpm-workspace.yaml`, and `docsite/`    |
 | `go`        | Modules in `apps/go-clean` and `apps/go-modular`, and the Go tools            |
 | `python`    | `apps/fastapi-ai`                                                             |
 | `toolchain` | moon, proto, Node.js, pnpm, Go, Python, uv                                    |
-| `actions`   | `.github/workflows`, `.github/setup-sdk`, and the Hugo and Dart Sass versions |
+| `actions`   | `.github/workflows` and `.github/setup-sdk`                                   |
 | `<project>` | Limits `npm`, `go`, or `python` to one project (`nextjs-app`)                 |
 | `major`     | Allows major versions. Without it, list them in the report and leave them     |
 
@@ -44,7 +44,7 @@ Ask before a major version that changes what generated projects look like or tha
 
 ## 3. Update by area
 
-**npm.** `pnpm --filter <project> exec npm-check-updates --configFileName .ncurc.json --no-interactive` writes the ranges; then `pnpm install`. A package used by several projects keeps one version. React types in the root `package.json` and `overrides` must match the React major in use.
+**npm.** `pnpm --filter <project> exec npm-check-updates --configFileName .ncurc.json --no-interactive` writes the ranges; then `pnpm install`. `docsite/` is a separate workspace: update it from inside that folder. A package used by several projects keeps one version. React types in the root `package.json` and `overrides` must match the React major in use.
 
 **Go.** `go get <module>@<version>`, then `go mod tidy`, in each app. A new Go version can break the tools: check that `swag`, `gotestsum`, and `mockery` still run and produce the same files.
 
@@ -78,7 +78,7 @@ For `all` or `toolchain`, work through the whole list in `.agents/skills/templat
 1. `make check` and `make test`.
 2. `make templates`, then `template-verify` with the affected templates; `all` for a toolchain change.
 3. Build and start the image of each app whose runtime, base image, or Dockerfile changed. A build that passes does not prove the image starts.
-4. `make docs` when Hugo changed.
+4. `make docs` when `docsite/` changed.
 
 When an update breaks something and the fix is not local, hold that package back, add it to `reject` if it would come back, and report it.
 
