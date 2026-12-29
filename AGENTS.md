@@ -63,14 +63,15 @@ Delegate a piece big enough to repay the agent's start-up reading; do the rest i
 
 A skill advises; this file and `.agents/docs/` win. Skills live in `.agents/skills/` (`.claude/skills` links there).
 
-| Skill             | Arguments                                                                  | Use it for                                         |
-| ----------------- | -------------------------------------------------------------------------- | -------------------------------------------------- |
-| `template-verify` | `[changed \| all \| <template>...] [docker]`                               | Proving templates render and build                 |
-| `add-template`    | `<name> [app \| package \| infra] [stack]`                                 | Adding a template or a stack                       |
-| `update-deps`     | `[all \| npm \| go \| python \| toolchain \| actions] [<project>] [major]` | Updating dependencies and the toolchain            |
-| `triage-issue`    | `<#n \| URL \| search words> [fix]`                                        | Turning a GitHub issue into verified, planned work |
-| `rebase`          | `[<base>]`                                                                 | Syncing a branch, keeping uncommitted work         |
-| `ship`            | `[draft \| merge \| release]`                                              | Commit, push, pull request, and merge when asked   |
+| Skill             | Arguments                                                                  | Use it for                                                    |
+| ----------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `template-verify` | `[changed \| all \| <template>...] [docker]`                               | Proving templates render and build                            |
+| `add-template`    | `<name> [app \| package \| infra] [stack]`                                 | Adding a template or a stack                                  |
+| `update-deps`     | `[all \| npm \| go \| python \| toolchain \| actions] [<project>] [major]` | Updating dependencies and the toolchain                       |
+| `triage-issue`    | `<#n \| URL \| search words> [fix]`                                        | Turning a GitHub issue into verified, planned work            |
+| `review-pr`       | `<#n \| URL> [again]`                                                      | Reviewing a contributor's pull request; drafts before posting |
+| `rebase`          | `[<base>]`                                                                 | Syncing a branch, keeping uncommitted work                    |
+| `ship`            | `[draft \| merge \| release]`                                              | Commit, push, pull request, and merge when asked              |
 
 ## Git
 
