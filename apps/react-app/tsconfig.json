@@ -18,7 +18,6 @@
         "target": "esnext",
         "types": ["node", "vite/client", "@testing-library/jest-dom"],
         "verbatimModuleSyntax": true,
-        "baseUrl": ".",
         "paths": {
             "#/*": ["./app/*"]
         }

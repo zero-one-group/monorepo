@@ -55,7 +55,7 @@ grep -rl "_CHANGE_ME_DESCRIPTION_" "$TARGET_PATH" | grep -v "template.yml" | whi
     replace_string "$file" "_CHANGE_ME_DESCRIPTION_" "{{ package_description }}"
 done
 
-# Move $TARGET_PATH/.mockery.yml to $TARGET_PATH/.mockery.raw.yml
+# Escape mockery's own `{{.Var}}` syntax; a .raw file would also leave the package name unrendered
 if [ -f "$TARGET_PATH/.mockery.yml" ]; then
-    mv "$TARGET_PATH/.mockery.yml" "$TARGET_PATH/.mockery.raw.yml"
+    perl -pi -e 's/(\{\{\.\w+\}\})/{% raw %}${1}{% endraw %}/g' "$TARGET_PATH/.mockery.yml"
 fi

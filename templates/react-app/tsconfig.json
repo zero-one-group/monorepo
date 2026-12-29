@@ -28,7 +28,6 @@
       "@testing-library/jest-dom"
     ],
     "verbatimModuleSyntax": true,
-    "baseUrl": ".",
     "paths": {
       "#/*": [
         "./app/*"

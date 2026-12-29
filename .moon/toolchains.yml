@@ -1,16 +1,16 @@
-# https://moonrepo.dev/docs/config/toolchain
-# yaml-language-server: $schema=https://moonrepo.dev/schemas/v2/toolchains.json
-$schema: 'https://moonrepo.dev/schemas/v2/toolchains.json'
+# https://titon.dev/moon/docs/toolchain
+# yaml-language-server: $schema=https://titon.dev/schemas/v2/toolchains.json
+$schema: 'https://titon.dev/schemas/v2/toolchains.json'
 
 proto:
-  version: 0.61.1
+  version: 0.65.3
 
 go:
-  version: '1.27.0'
+  version: '1.27.5'
   installDependencies: true
 
 node:
-  version: '24.19'
+  version: '24.24'
   installDependencies: true
 
 javascript:
@@ -23,7 +23,7 @@ javascript:
   dependencyVersionFormat: workspace        # Uses workspace:*, which resolves to "1.2.3". Requires package workspaces.
 
 pnpm:
-  version: 11.23.0
+  version: 11.29.1
 
 unstable_python:
   version: '3.14'
@@ -31,4 +31,4 @@ unstable_python:
   packageManager: 'uv'
 
 unstable_uv:
-  version: 0.8.17
+  version: 0.14.0

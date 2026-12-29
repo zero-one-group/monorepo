@@ -3,7 +3,7 @@
   script:
     - export JOB_START="$( echo $CI_JOB_STARTED_AT | awk -F "[T:+-]" '{print $3"-"$2"-"$1" "$4":"$5":"$6" WIB"}' )"
     - export PIPELINE_START="$( echo $CI_PIPELINE_CREATED_AT | awk -F "[T:+-]" '{print $3"-"$2"-"$1" "$4":"$5":"$6" WIB"}' )"
-    - bash <(curl -fsSL https://moonrepo.dev/install/moon.sh)
+    - bash <(curl -fsSL https://titon.dev/install/moon.sh) $MOON_VERSION
     - export PATH="$HOME/.moon/bin:$PATH"
     - mkdir -p $CI_PROJECT_DIR/envs $CI_PROJECT_DIR/apps/mobile/envs
     - cp $ENV_MOBILE $CI_PROJECT_DIR/envs/env.${FLAVOR}.json

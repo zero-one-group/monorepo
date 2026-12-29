@@ -1,6 +1,8 @@
 ---
-title: Moonrepo Testing
-slug: "moonrepo-testing"
+title: Moon Testing
+slug: "moon-testing"
+aliases:
+- "/moonrepo-testing"
 ---
 
 ## Template Golang

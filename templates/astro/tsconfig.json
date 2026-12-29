@@ -6,9 +6,8 @@
         "strictNullChecks": true,
         "types": ["vite/client"],
         "tsBuildInfoFile": ".temp/tsconfig.tsbuildinfo",
-        "baseUrl": ".",
         "paths": {
-            "#/*": ["src/*"]
+            "#/*": ["./src/*"]
         }
     },
     "include": [".astro/types.d.ts", "./src/**/*"],

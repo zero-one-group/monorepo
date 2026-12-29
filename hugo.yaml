@@ -2,7 +2,9 @@
 
 enableGitInfo: true
 enableRobotsTXT: true
-cleanDestinationDir: true
+build:
+    cleanDestinationDir:
+        enable: true
 disableHugoGeneratorInject: true
 defaultContentLanguage: en
 timeZone: Asia/Jakarta
@@ -22,8 +24,8 @@ staticDir: docsite/static
 languages:
     en:
         weight: 1
-        languageCode: en-US
-        languageName: English
+        locale: en-US
+        label: English
         # contentDir: docsite/content/en
         contentDir: docsite/content
         title: Monorepo

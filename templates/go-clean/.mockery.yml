@@ -1,0 +1,19 @@
+all: false
+dir: '{% raw %}{{.InterfaceDir}}{% endraw %}'
+filename: '{% raw %}{{.InterfaceName}}{% endraw %}.go'
+force-file-write: true
+formatter: goimports
+include-auto-generated: false
+log-level: info
+structname: '{% raw %}{{.InterfaceName}}{% endraw %}'
+pkgname: '{% raw %}{{.SrcPackageName}}{% endraw %}'
+recursive: false
+require-template-schema-exists: true
+template: testify
+template-schema: '{% raw %}{{.Template}}{% endraw %}.schema.json'
+packages:
+    {{ package_name | kebab_case }}/service:
+        config:
+            all: true
+            dir: '{% raw %}{{.InterfaceDir}}{% endraw %}/mocks'
+            pkgname: 'mocks'

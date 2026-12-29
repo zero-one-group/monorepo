@@ -5,7 +5,7 @@ aliases:
 - "/overview"
 ---
 
-This repository contains framework projects utilizing [moonrepo][moonrepo] and the technology
+This repository contains framework projects utilizing [Moon][moon] and the technology
 stack commonly used within Zero One Group, with TypeScript and Go as the main languages.
 
 To get started, several templates for backend and frontend applications are available.
@@ -22,7 +22,7 @@ Additionally, the following tools and libraries are included:
 
 ## Quick Start
 
-To begin, we suggest installing `moon` globally, read the documentation [here][moonrepo].
+To begin, we suggest installing `moon` globally, read the documentation [here][moon].
 Then, follow these steps (_don't forget to replace `moon-project` with your project name_):
 
 1. Clone this repository: `pnpm dlx tiged zero-one-group/monorepo moon-project`
@@ -37,10 +37,10 @@ throughout the codebase where `myorg` is used.
 
 ### Golang application
 
-Currently, Go is not supported as an official moonrepo toolchain. You need to manually
-install and configure it for your project. Please read the [Go installation docs][go-docs].
+Go is managed by the Moon toolchain, with its version pinned in `.moon/toolchains.yml`. To
+install it outside of Moon, read the [Go installation docs][go-docs].
 
-For a list of supported toolchains, visit [moonrepo documentation][moon-toolchain].
+For a list of supported toolchains, visit [Moon documentation][moon-toolchain].
 
 ### Local development server
 
@@ -105,7 +105,7 @@ After setting up your project, use the following commands for common tasks:
 | `moon project-graph`       | Display an interactive graph of projects |
 | `moon :update-deps`        | Update all projects dependencies         |
 
-Type `moon help` for more information. Refer to the [moon tasks documentation](https://moonrepo.dev/docs/run-task) for more details.
+Type `moon help` for more information. Refer to the [moon tasks documentation](https://titon.dev/moon/docs/start/run) for more details.
 
 ## Monorepo CLI
 
@@ -223,6 +223,6 @@ Read [CONTRIBUTING.md](./CONTRIBUTING.md) for detailed documentation.
 <!-- link reference definition -->
 [go-docs]: https://go.dev/doc/install
 [mailpit]: https://mailpit.axllent.org/
-[moon-toolchain]: https://moonrepo.dev/docs/concepts/toolchain
-[moonrepo]: https://moonrepo.dev/docs/install
+[moon-toolchain]: https://titon.dev/moon/docs/toolchain
+[moon]: https://titon.dev/moon/docs
 [pgweb]: https://sosedoff.github.io/pgweb

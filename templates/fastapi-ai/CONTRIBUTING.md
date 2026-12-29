@@ -15,7 +15,7 @@
 | `infra/docker/`   | Docker configuration for development and production                        |
 | `tests/`          | Test suite                                                                 |
 | `.env.example`    | Example environment variables                                              |
-| `moon.yml`        | Moonrepo configuration                                                     |
+| `moon.yml`        | Moon configuration                                                         |
 | `pyproject.toml`  | Python package configuration                                               |
 
 ## Contributing

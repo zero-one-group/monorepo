@@ -7,7 +7,7 @@ Short brief description about the project.
 ### Prerequisites
 
 - Python 3.10+
-- [Moonrepo](https://moonrepo.dev/docs/getting-started/installation)
+- [Moon](https://titon.dev/moon/docs)
 - Docker and Docker Compose (optional, for containerized development)
 
 ### Installation

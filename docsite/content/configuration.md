@@ -3,11 +3,11 @@ title: Configuration
 slug: "configuration"
 ---
 
-Configuration in the monorepo is managed primarily through **moonrepo** and environment variables.
+Configuration in the monorepo is managed primarily through **Moon** and environment variables.
 
-## Moonrepo Configuration
+## Moon Configuration
 
-Moonrepo uses a set of YAML files to configure the workspace and individual projects.
+Moon uses a set of YAML files to configure the workspace and individual projects.
 
 ### Workspace Configuration (`.moon/`)
 
@@ -35,4 +35,4 @@ We use `.env` files to manage environment-specific configurations.
 
 ## Package Scripts
 
-While moonrepo is the primary task runner, we also use `package.json` scripts for standard Node.js workflows. Moon is configured to infer tasks from these scripts automatically where appropriate.
+While Moon is the primary task runner, we also use `package.json` scripts for standard Node.js workflows. Moon is configured to infer tasks from these scripts automatically where appropriate.

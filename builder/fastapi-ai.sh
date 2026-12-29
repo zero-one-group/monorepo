@@ -55,7 +55,8 @@ grep -rl "_CHANGE_ME_DESCRIPTION_" "$TARGET_PATH" | grep -v "template.yml" | whi
     replace_string "$file" "_CHANGE_ME_DESCRIPTION_" "{{ package_description }}"
 done
 
-# Rename all files *.py to *.raw.py inside the target directory
+# Rename all files *.py to *.raw.py inside the target directory, except those with a package name to render
 find "$TARGET_PATH" -type f -name "*.py" | while read -r file; do
+    grep -q "{{ package_name" "$file" && continue
     mv "$file" "${file%.py}.raw.py"
 done

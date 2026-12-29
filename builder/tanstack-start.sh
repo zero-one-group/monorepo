@@ -57,3 +57,8 @@ if [ -f "$TARGET_PATH/tsconfig.json" ]; then
     jq 'if .references then .references |= map(select(.path != "../../packages/shared-ui")) else . end' "$TARGET_PATH/tsconfig.json" > "$TARGET_PATH/tsconfig.json.tmp"
     mv "$TARGET_PATH/tsconfig.json.tmp" "$TARGET_PATH/tsconfig.json"
 fi
+
+# Rename all files *.tsx to *.raw.tsx inside the target directory (JSX `{{ }}` is not template syntax)
+find "$TARGET_PATH" -type f -name "*.tsx" | while read -r file; do
+    mv "$file" "${file%.tsx}.raw.tsx"
+done

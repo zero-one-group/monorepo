@@ -19,7 +19,7 @@ func TestUserCRUD_E2E(t *testing.T) {
 	// Wire the routes and services
 	userRepo := postgres.NewUserRepository(kit.DB, kit.Metrics)
 	userSvc := service.NewUserService(userRepo)
-	rest.NewUserHandler(kit.Echo.Group("/api/v1"), userSvc)
+	rest.NewUserHandler(kit.Echo.Group("/api/v1/users"), userSvc)
 
 	// Now start the test server
 	kit.Start(t)

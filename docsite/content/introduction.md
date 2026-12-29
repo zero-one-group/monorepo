@@ -5,7 +5,7 @@ slug: "introduction"
 
 The Zero One Group Monorepo is a unified foundation designed to accelerate the development of modern web and backend applications. It provides a structured, scalable, and opinionated environment for building software using **TypeScript**, **Go**, and **Python**.
 
-Powered by [moonrepo](https://moonrepo.dev), this monorepo streamlines workspace management, task orchestration, and build caching, ensuring that teams can collaborate efficiently and deliver high-quality software with speed.
+Powered by [Moon](https://titon.dev), this monorepo streamlines workspace management, task orchestration, and build caching, ensuring that teams can collaborate efficiently and deliver high-quality software with speed.
 
 ## Motivation
 
@@ -19,7 +19,7 @@ Building software across multiple repositories often leads to inconsistent tooli
 ## Key Features
 
 - **Polyglot Support**: First-class support for TypeScript (Frontend/Backend), Go (Backend), and Python (AI/Data).
-- **Efficient Builds**: Intelligent caching and task execution with moonrepo to minimize build times.
+- **Efficient Builds**: Intelligent caching and task execution with Moon to minimize build times.
 - **Standardized Workflows**: Pre-configured CI/CD pipelines and local development scripts.
 - **Developer Experience**: Integrated tools for enhanced productivity, including scaffold generators and automated dependency management.
 

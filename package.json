@@ -22,9 +22,11 @@
         "format:staged": "git diff --cached --name-only --diff-filter=ACM | grep -E '\\.(js|jsx|ts|tsx|mjs|cjs|mts|cts|json)$' | xargs oxfmt"
     },
     "devDependencies": {
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
         "npm-check-updates": "catalog:",
         "oxfmt": "catalog:",
         "oxlint": "catalog:"
     },
-    "packageManager": "pnpm@11.23.0"
+    "packageManager": "pnpm@11.29.1"
 }

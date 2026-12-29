@@ -25,6 +25,9 @@ for SUBFOLDER in "$SOURCE_DIR"/*; do
     # Change to the parent directory of the subfolder
     cd "$(dirname "$SUBFOLDER")"
 
+    # `zip -r` updates an existing archive and keeps deleted files, so start fresh
+    rm -f "../$DEST_DIR/$ZIP_FILE"
+
     # Create the ZIP file without including the parent directory
     zip -r "../$DEST_DIR/$ZIP_FILE" "$SUBFOLDER_NAME"
 

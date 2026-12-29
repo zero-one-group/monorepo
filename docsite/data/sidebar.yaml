@@ -17,7 +17,7 @@ groups:
     pages:
       - title: Common Tasks
       - title: CLI Commands
-      - title: Moonrepo Testing
+      - title: Moon Testing
       - title: Workflow
   - title: Contributions
     pages:
