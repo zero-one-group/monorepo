@@ -21,8 +21,7 @@
         "strict": true,
         "target": "esnext",
         "tsBuildInfoFile": "node_modules/tsconfig.tsbuildinfo",
-        "verbatimModuleSyntax": true,
-        "baseUrl": "."
+        "verbatimModuleSyntax": true
     },
     "include": ["src", ".storybook"],
     "exclude": ["node_modules", "build", "dist", "storybook-static", "tmp"]

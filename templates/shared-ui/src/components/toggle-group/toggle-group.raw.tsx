@@ -74,7 +74,6 @@ const ToggleGroupItem = React.forwardRef<HTMLButtonElement, ToggleGroupItemProps
     const Item = ToggleGroupPrimitive.Item
     return (
       <Item ref={ref} className={styles} {...props}>
-        {/* @ts-expect-error - hoisted Radix types resolve children with React 18 ReactNode (bigint not assignable) */}
         {children}
       </Item>
     )

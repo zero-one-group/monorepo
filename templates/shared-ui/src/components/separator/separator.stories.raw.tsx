@@ -17,12 +17,12 @@ const meta: Meta<typeof Separator> = {
       control: 'radio',
       options: orientationOptions,
       description: 'The orientation of the separator',
-      defaultValue: 'horizontal',
+      table: { defaultValue: { summary: 'horizontal' } },
     },
     decorative: {
       control: 'boolean',
       description: 'Whether the separator is purely decorative',
-      defaultValue: true,
+      table: { defaultValue: { summary: 'true' } },
     },
   },
 }
