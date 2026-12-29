@@ -1,0 +1,59 @@
+{
+    "footerHome": {
+        "en": "Monorepo home"
+    },
+    "footerNav": {
+        "en": "Footer"
+    },
+    "footerGithub": {
+        "en": "GitHub"
+    },
+    "navPrimary": {
+        "en": "Main"
+    },
+    "navGithub": {
+        "en": "Monorepo on GitHub"
+    },
+    "externalLinkText": {
+        "en": "Opens in a new tab"
+    },
+    "displaySettings": {
+        "en": "Display settings"
+    },
+    "displayTheme": {
+        "en": "Theme"
+    },
+    "themeLight": {
+        "en": "Light"
+    },
+    "themeDark": {
+        "en": "Dark"
+    },
+    "themeSystem": {
+        "en": "System"
+    },
+    "displayLayout": {
+        "en": "Layout"
+    },
+    "layoutNarrow": {
+        "en": "Narrow"
+    },
+    "layoutWide": {
+        "en": "Wide"
+    },
+    "menuOpen": {
+        "en": "Open menu"
+    },
+    "menuClose": {
+        "en": "Close menu"
+    },
+    "menuNavigate": {
+        "en": "Navigate"
+    },
+    "menuLinks": {
+        "en": "Links"
+    },
+    "homeCommands": {
+        "en": "Commands for a new project"
+    }
+}

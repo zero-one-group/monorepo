@@ -1,0 +1,323 @@
+/* Home page: the pitch beside the commands it is about, the template index, and one panel per audience.
+   The sections share the header's container through `--bp-gutter` (layout.css). */
+.bp-home {
+  --bp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-x: clip;
+}
+
+.bp-wrap {
+  width: 100%;
+  padding-inline: var(--bp-gutter);
+}
+
+.bp-home :is(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+  padding: 0;
+}
+
+.bp-home ul,
+.bp-home ol {
+  list-style: none;
+}
+
+.bp-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+  padding-block: clamp(48px, 8vw, 112px) clamp(48px, 7vw, 96px);
+}
+
+.bp-hero__title {
+  font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.bp-hero .bp-hero__tagline {
+  max-width: 48ch;
+  margin-top: 20px;
+  color: var(--rp-c-text-2);
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.bp-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+/* The commands stand on the opposite of the page: black on the light theme, white on the dark one. */
+.bp-home .bp-commands {
+  display: grid;
+  gap: 18px;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 12px;
+  background: var(--bp-accent);
+  color: var(--bp-on-accent);
+}
+
+.bp-commands li {
+  min-width: 0;
+}
+
+.bp-commands__comment {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.8125rem;
+  opacity: 0.7;
+}
+
+.bp-commands code {
+  font-family: var(--rp-font-family-mono);
+  font-size: 0.9375rem;
+  font-variant-ligatures: none;
+  overflow-wrap: anywhere;
+}
+
+.bp-commands ::selection {
+  background: var(--bp-on-accent);
+  color: var(--bp-accent);
+}
+
+.bp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--rp-radius);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 160ms var(--bp-ease);
+}
+
+.bp-btn--brand {
+  background: var(--bp-accent);
+  color: var(--bp-on-accent);
+}
+
+.bp-btn--brand:hover {
+  background: var(--bp-accent-hover);
+}
+
+.bp-btn--alt {
+  border-color: var(--rp-c-divider);
+  color: var(--rp-c-text-1);
+}
+
+.bp-btn--alt:hover {
+  border-color: var(--rp-c-text-0);
+}
+
+.bp-btn:active {
+  transform: scale(0.97);
+}
+
+.bp-btn .bp-external-icon,
+.bp-more .bp-external-icon {
+  margin-inline-start: 0;
+}
+
+.bp-btn svg:not(.bp-external-icon),
+.bp-more svg:not(.bp-external-icon) {
+  flex: none;
+  transition: transform 180ms var(--bp-ease);
+}
+
+.bp-home h2 {
+  font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.bp-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rp-c-text-0);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.bp-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* The template index: the heading keeps the left column, the groups stack on the right as one list. */
+.bp-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 32px clamp(32px, 5vw, 72px);
+  border-top: 1px solid var(--rp-c-divider-light);
+  padding-block: clamp(48px, 6vw, 80px);
+}
+
+.bp-section__head {
+  align-self: start;
+}
+
+@media (min-width: 961px) {
+  .bp-section__head {
+    position: sticky;
+    top: calc(var(--rp-nav-height) + 32px);
+  }
+}
+
+.bp-home .bp-section__head p {
+  max-width: 36ch;
+  margin: 12px 0 20px;
+  color: var(--rp-c-text-2);
+  line-height: 1.6;
+}
+
+.bp-catalog {
+  display: grid;
+  gap: 36px;
+}
+
+.bp-catalog__group {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+}
+
+.bp-catalog__group h3 {
+  padding-top: 13px;
+  color: var(--rp-c-text-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.bp-catalog__group li {
+  border-top: 1px solid var(--rp-c-divider-light);
+}
+
+.bp-catalog__group a {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 2px 16px;
+  padding: 12px 0;
+  color: var(--rp-c-text-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.bp-catalog__group strong {
+  color: var(--rp-c-text-0);
+  font-weight: 650;
+}
+
+.bp-catalog__group a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* One panel per audience. The maintainers' panel is the quiet one: most readers are users. */
+.bp-guides {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 20px;
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+
+.bp-guides section {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 3.5vw, 40px);
+  border: 1px solid var(--rp-c-divider);
+  border-radius: 12px;
+}
+
+.bp-guides section:first-child {
+  border-color: transparent;
+  background: var(--rp-c-bg-soft);
+}
+
+.bp-home .bp-guides p {
+  max-width: 52ch;
+  margin-top: 12px;
+  color: var(--rp-c-text-2);
+  line-height: 1.6;
+}
+
+.bp-home .bp-guides ul {
+  display: grid;
+  gap: 10px;
+  margin-block: 20px 28px;
+}
+
+.bp-guides li a {
+  color: var(--rp-c-text-1);
+  text-decoration: underline;
+  text-decoration-color: var(--rp-c-divider);
+  text-underline-offset: 4px;
+}
+
+.bp-guides li a:hover {
+  text-decoration-color: currentColor;
+}
+
+.bp-guides .bp-more {
+  align-self: start;
+  margin-top: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bp-btn:hover svg:not(.bp-external-icon),
+  .bp-more:hover svg:not(.bp-external-icon) {
+    transform: translateX(2px);
+  }
+}
+
+@media (max-width: 960px) {
+  .bp-hero,
+  .bp-section,
+  .bp-guides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .bp-catalog__group,
+  .bp-catalog__group a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bp-catalog__group h3 {
+    padding: 0 0 10px;
+  }
+
+  .bp-hero__actions .bp-btn {
+    flex: 1 1 auto;
+  }
+}
+
+/* The one authored moment: the commands uncover from top to bottom, in the order they are run. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes bp-uncover {
+    from {
+      clip-path: inset(0 0 72% 0 round 12px);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 12px);
+    }
+  }
+
+  .bp-commands {
+    animation: bp-uncover 700ms var(--bp-ease) both;
+  }
+}

@@ -1,0 +1,27 @@
+{
+    "name": "docsite",
+    "version": "0.0.0",
+    "private": true,
+    "description": "Documentation site of the Zero One Group monorepo",
+    "type": "module",
+    "scripts": {
+        "dev": "rspress dev",
+        "build": "rspress build",
+        "preview": "rspress preview",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@fontsource-variable/figtree": "^6.0.0",
+        "@fontsource-variable/jetbrains-mono": "^6.0.1",
+        "@rspress/core": "^2.2.1",
+        "react": "^19.3.0",
+        "react-dom": "^19.3.0"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.12",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
+        "typescript": "~6.0.3"
+    },
+    "packageManager": "pnpm@11.29.1"
+}

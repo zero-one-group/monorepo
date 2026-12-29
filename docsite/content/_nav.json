@@ -1,0 +1,5 @@
+[
+    { "text": "Guide", "link": "/guide/introduction", "activeMatch": "/guide/" },
+    { "text": "Templates", "link": "/templates/", "activeMatch": "/templates/" },
+    { "text": "Maintainers", "link": "/maintainers/", "activeMatch": "/maintainers/" }
+]

@@ -1,0 +1,631 @@
+/* Page chrome: one container for the header, the docs, and the footer. The widths are variables, so the
+   compact and wide layouts differ by a handful of values and the three parts always share their edges.
+   `html:root` outranks Rspress's own `:root` variables whatever the stylesheet order. */
+
+html:root {
+  --bp-sidebar: 240px;
+  --bp-content: 720px;
+  --bp-outline: 200px;
+  --bp-pad: 60px;
+  --rp-nav-height: 60px;
+  --rp-sidebar-width: var(--bp-sidebar);
+  --rp-outline-width: var(--bp-outline);
+  --rp-content-padding-x: var(--bp-pad);
+  --rp-content-max-width: calc(var(--bp-content) + 2 * var(--bp-pad));
+  --bp-container: calc(
+    var(--bp-sidebar) + var(--bp-content) + 2 * var(--bp-pad) + var(--bp-outline)
+  );
+  /* Side space of the container. Percentages resolve against the element's own containing block (the
+     page width without the scrollbar), so the left and right edges stay symmetric. */
+  --bp-gutter: max(20px, calc((100% - var(--bp-container)) / 2));
+  --rp-sidebar-margin-left: var(--bp-gutter);
+  --rp-outline-margin-right: var(--bp-gutter);
+}
+
+/* The wide layout is for pages with the docs sidebar (`data-sidebar`, set in index.tsx from the page, so a stored
+   choice does nothing on the home page or the 404 page) and for screens that have room
+   for it, where the display menu offers it. It drops the cap on the content column and narrows the side
+   space to a fixed gutter, so the header, the docs, and the footer still share their edges; the sidebar
+   and the outline keep their widths and the content column takes the rest. */
+@media (min-width: 1360px) {
+  html[data-layout='wide'][data-sidebar]:root {
+    --bp-gutter: 28px;
+    --bp-content: 100vw;
+  }
+}
+
+@media (max-width: 1279px) {
+  html:root {
+    --bp-pad: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  html:root {
+    --bp-pad: 24px;
+  }
+}
+
+/* Header: the brand and the primary links on the left, the search and one group of tools on the right
+   (Nav.tsx). Below 769px the links and tools move into the menu button's panel. */
+header.rp-nav {
+  position: sticky;
+  top: var(--rp-banner-height, 0px);
+  left: 0;
+  z-index: var(--rp-z-index-nav);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--rp-nav-height);
+  padding-inline: var(--bp-gutter);
+  border-bottom: 1px solid var(--rp-c-divider-light);
+  background: var(--rp-c-bg);
+  color: var(--rp-c-text-1);
+}
+
+.rp-nav__left,
+.rp-nav__right {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.rp-nav__left {
+  gap: 12px;
+  min-width: 0;
+}
+
+.rp-nav__right {
+  gap: 12px;
+}
+
+.rp-nav__title {
+  flex-shrink: 0;
+}
+
+.rp-nav__title__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.rp-nav__title__logo {
+  min-width: 0;
+}
+
+.rp-nav__title__logo-image {
+  display: block;
+}
+
+.rp-nav__title__logo-image--dark {
+  display: none;
+}
+
+/* Primary links: quiet until hovered, brand colored with a bar on the header's edge when current. */
+.bp-nav__links {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 2px;
+  margin-left: 8px;
+}
+
+.bp-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  color: var(--rp-c-text-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.bp-nav__link:hover {
+  color: var(--rp-c-text-0);
+}
+
+.bp-nav__link[aria-current='page'] {
+  color: var(--rp-c-link);
+}
+
+.bp-nav__link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  inset: auto 10px -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--rp-c-brand);
+}
+
+/* Dropdown: a button that opens the display menu. */
+.bp-dropdown {
+  position: relative;
+}
+
+.bp-dropdown__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.bp-dropdown__chevron {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+}
+
+.bp-dropdown__chevron svg {
+  width: 100%;
+  height: 100%;
+}
+
+.bp-dropdown__button[aria-expanded='true'] .bp-dropdown__chevron {
+  transform: rotate(180deg);
+}
+
+.bp-dropdown__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 999;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--rp-c-divider-light);
+  border-radius: var(--rp-radius-large);
+  background: var(--rp-c-bg);
+  box-shadow: var(--rp-shadow-2);
+}
+
+/* Search: a quiet field from 1024px, an icon button below; it is a real button either way, and its label stays
+   for screen readers. At rest it is a hairline and muted text on the header's own background; hover tints it
+   and keyboard focus draws the site's focus ring (index.css) around it. */
+header.rp-nav .rp-search-button {
+  position: relative;
+  min-width: 168px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--rp-c-divider-light);
+  border-radius: var(--rp-radius);
+  background: none;
+  backdrop-filter: none;
+  color: var(--rp-c-text-3);
+}
+
+header.rp-nav .rp-search-button:hover {
+  border-color: var(--rp-c-divider);
+  background: var(--rp-c-bg-soft);
+}
+
+header.rp-nav .rp-search-button__word {
+  color: var(--rp-c-text-3);
+}
+
+header.rp-nav .rp-search-button:hover .rp-search-button__word {
+  color: var(--rp-c-text-1);
+}
+
+/* The shortcut hint is two keycaps, the modifier and the key, set in the UI font (the mono font has no
+   command sign) and centered on the label's line. Rspress fills it in after mount (Command on Apple platforms,
+   Ctrl elsewhere), so the server and the client render the same markup. Both sides of the trigger have the same
+   inner padding. */
+header.rp-nav .rp-search-button__hotkey {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  background: none;
+  color: var(--rp-c-text-3);
+  font-family: var(--rp-font-family-base);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  /* The label appears once the page knows the platform; it pops in rather than fading. */
+  transition: none;
+}
+
+header.rp-nav .rp-search-button__hotkey span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--rp-c-divider-light);
+  border-radius: var(--rp-radius-small);
+  background: var(--rp-c-bg-soft);
+}
+
+header.rp-nav .rp-search-button:hover .rp-search-button__hotkey span {
+  border-color: var(--rp-c-divider);
+  background: var(--rp-c-bg);
+}
+
+/* Rspress's icon-only variant is a div that a keyboard cannot reach; the button itself stands in for it. */
+header.rp-nav .rp-search-button--mobile {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  header.rp-nav .rp-search-button {
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+    width: 36px;
+    padding: 0;
+    border-color: transparent;
+    background: none;
+  }
+
+  header.rp-nav .rp-search-button:hover {
+    border-color: transparent;
+    background: var(--rp-c-bg-mute);
+  }
+
+  header.rp-nav .rp-search-button__word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  header.rp-nav .rp-search-button__hotkey {
+    display: none;
+  }
+}
+
+/* Tools: display settings and GitHub, in one group after a hairline. */
+.bp-nav__tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+  padding-left: 12px;
+  border-left: 1px solid var(--rp-c-divider-light);
+}
+
+@media (max-width: 1023px) {
+  .bp-nav__tools {
+    padding-left: 8px;
+  }
+}
+
+/* One 36px target for every icon button. */
+.bp-icon-button,
+.bp-display .bp-dropdown__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rp-radius);
+  background: none;
+  color: var(--rp-c-text-2);
+  cursor: pointer;
+}
+
+.bp-display .bp-dropdown__button {
+  gap: 6px;
+  padding: 0 8px;
+}
+
+.bp-icon-button:hover,
+.bp-display .bp-dropdown__button:hover,
+.bp-display .bp-dropdown__button[aria-expanded='true'] {
+  background: var(--rp-c-bg-mute);
+  color: var(--rp-c-text-0);
+}
+
+/* The display menu: groups of options, each a row with a check on the left. */
+.bp-dropdown__menu {
+  right: 0;
+  left: auto;
+  min-width: 190px;
+}
+
+.bp-dropdown__label {
+  padding: 8px 12px 4px;
+  color: var(--rp-c-text-3);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.bp-dropdown__menu [role='group'] + [role='group'] {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--rp-c-divider-light);
+}
+
+.bp-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 12px 7px 8px;
+  border: 0;
+  border-radius: var(--rp-radius);
+  background: none;
+  color: var(--rp-c-text-1);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bp-choice:hover {
+  background: var(--rp-c-bg-mute);
+}
+
+.bp-choice[aria-checked='true'],
+.bp-choice[aria-pressed='true'] {
+  color: var(--rp-c-link);
+  font-weight: 650;
+}
+
+.bp-choice__check {
+  display: inline-flex;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* The wide layout changes nothing below the width where it starts, so the menu does not offer it there. */
+.bp-display__layout {
+  display: none;
+}
+
+@media (min-width: 1360px) {
+  .bp-display__layout {
+    display: block;
+  }
+}
+
+/* Mobile: the logo, the search, and the menu button; the panel holds the rest in labeled groups. */
+.bp-mobile-menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .rp-nav__right {
+    gap: 4px;
+  }
+
+  header.rp-nav .rp-search-button {
+    min-width: 0;
+  }
+
+  .bp-nav__links,
+  .bp-nav__tools {
+    display: none;
+  }
+
+  .bp-mobile-menu {
+    display: block;
+  }
+}
+
+html.bp-menu-open {
+  overflow: hidden;
+}
+
+.bp-mobile-menu__panel {
+  position: fixed;
+  inset: var(--rp-nav-height) 0 0;
+  overflow-y: auto;
+  padding: 4px 20px 32px;
+  background: var(--rp-c-bg);
+}
+
+.bp-mobile-menu__panel[hidden] {
+  display: none;
+}
+
+.bp-mobile-menu__panel h2 {
+  margin: 0;
+  padding: 20px 12px 6px;
+  border: 0;
+  color: var(--rp-c-text-3);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.bp-mobile-menu__panel ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bp-mobile-menu__panel a,
+.bp-mobile-menu__panel li > span,
+.bp-mobile-menu__row {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--rp-radius);
+  color: var(--rp-c-text-1);
+  font-size: 1rem;
+}
+
+.bp-mobile-menu__panel a:hover {
+  background: var(--rp-c-bg-mute);
+}
+
+.bp-mobile-menu__panel [aria-current] {
+  background: var(--rp-c-brand-tint);
+  color: var(--rp-c-link);
+  font-weight: 650;
+}
+
+a.bp-mobile-menu__row {
+  gap: 10px;
+}
+
+/* Docs layout */
+html:root {
+  --rp-outline-padding-x: 16px;
+}
+
+/* The sidebar's first row lines up with the logo above it, and the sidebar holds its own hairline. */
+@media (min-width: 1280px) {
+  .rp-doc-layout__container > .rp-doc-layout__sidebar {
+    padding-left: 0;
+    padding-right: 16px;
+  }
+}
+
+/* The outline carries its own hairline on the left only. The theme also gives the column a top shadow,
+   which draws a stray horizontal line under the bottom edge where the sticky aside ends. */
+.rp-doc-layout__container > .rp-doc-layout__outline {
+  box-shadow: none;
+}
+
+/* The outline is only as tall as its own list, not the full window. A window-tall sticky column cannot stay
+   at the top once the page ends above the fold, so it would slide under the header near the bottom; a short
+   column stays pinned to the top for the whole scroll. */
+@media (min-width: 1280px) {
+  .rp-doc-layout__container > .rp-doc-layout__outline {
+    align-self: flex-start;
+    height: auto;
+    max-height: calc(100vh - var(--rp-nav-height) - var(--rp-banner-height, 0px));
+  }
+}
+
+/* The line between the sidebar and the content. The sidebar is sticky and only as tall as the window, so its own
+   border would stop short of the footer on a page that is taller. The docs row draws the line instead, over its full
+   height, and reaches down through the gap above the footer so it meets the footer's top border as it meets the
+   header's bottom one. The drawer (768px and below) keeps the sidebar's own border. */
+:root {
+  --bp-footer-gap: 48px;
+}
+
+@media (min-width: 769px) {
+  .rp-doc-layout__container:has(> .rp-doc-layout__sidebar) {
+    margin-bottom: calc(-1 * var(--bp-footer-gap));
+    padding-bottom: var(--bp-footer-gap);
+  }
+
+  .rp-doc-layout__container > .rp-doc-layout__sidebar {
+    border-right: 0;
+  }
+
+  .rp-doc-layout__container:has(> .rp-doc-layout__sidebar)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--rp-sidebar-margin-left, 0px) + var(--rp-sidebar-width) - 1px);
+    width: 1px;
+    background: var(--rp-c-divider-light);
+    pointer-events: none;
+    z-index: calc(var(--rp-z-index-sidebar) + 1);
+  }
+}
+
+/* Footer: the brand on the left, the header's links on the right, and the legal line under them. It has no
+   side padding, so its rules run edge to edge; the rows carry the gutter. */
+.bp-sitefooter {
+  margin-top: var(--bp-footer-gap);
+  padding: 20px 0 16px;
+  border-top: 1px solid var(--rp-c-divider-light);
+  color: var(--rp-c-text-2);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.bp-sitefooter__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.bp-sitefooter__main,
+.bp-sitefooter__legal {
+  padding-inline: var(--bp-gutter);
+}
+
+.bp-sitefooter__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rp-c-text-0);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.bp-sitefooter__logo-dark,
+.rp-dark .bp-sitefooter__logo-light {
+  display: none;
+}
+
+.rp-dark .bp-sitefooter__logo-dark {
+  display: block;
+}
+
+.bp-sitefooter__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.bp-sitefooter__links a:hover {
+  color: var(--rp-c-text-0);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bp-sitefooter__legal {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rp-c-divider-light);
+  color: var(--rp-c-text-3);
+  font-size: 0.8125rem;
+}
+
+.bp-sitefooter__legal p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.bp-sitefooter__legal a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.bp-mobile-menu__choices .bp-choice {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 1rem;
+}
+
+.bp-mobile-menu__choices .bp-choice:hover {
+  background: var(--rp-c-bg-mute);
+}

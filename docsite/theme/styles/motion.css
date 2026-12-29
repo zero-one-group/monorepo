@@ -1,0 +1,229 @@
+/* Motion for the docs chrome. Every rule lives under the no-preference query, so reduced motion keeps
+   the plain state changes. `html.bp-motion` is added a couple of frames after mount (index.tsx), so the
+   state the page loads in, a stored wide layout or the active sidebar row, never animates in. */
+
+@media (prefers-reduced-motion: no-preference) {
+  html:root {
+    --bp-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --bp-dur-fast: 120ms;
+    --bp-dur: 150ms;
+    --bp-dur-slow: 200ms;
+    --bp-dur-layout: 300ms;
+  }
+
+  /* Wide/narrow layout switch: the class lives for the duration of the change (DisplaySettings.tsx),
+     so the width, gutter, and margin move together instead of snapping to the new layout. */
+  html.bp-layout-transition header.rp-nav,
+  html.bp-layout-transition .bp-sitefooter__main,
+  html.bp-layout-transition .bp-sitefooter__legal {
+    transition: padding-inline var(--bp-dur-layout) var(--bp-ease-out);
+  }
+
+  @media (min-width: 1280px) {
+    html.bp-layout-transition .rp-doc-layout__doc {
+      transition: max-width var(--bp-dur-layout) var(--bp-ease-out);
+    }
+
+    html.bp-layout-transition .rp-doc-layout__sidebar,
+    html.bp-layout-transition .rp-doc-layout__sidebar-placeholder {
+      transition: margin-left var(--bp-dur-layout) var(--bp-ease-out);
+    }
+
+    html.bp-layout-transition .rp-doc-layout__outline,
+    html.bp-layout-transition .rp-doc-layout__outline-placeholder {
+      transition: margin-right var(--bp-dur-layout) var(--bp-ease-out);
+    }
+
+    html.bp-layout-transition .rp-doc-layout__container:has(> .rp-doc-layout__sidebar)::before {
+      transition: left var(--bp-dur-layout) var(--bp-ease-out);
+    }
+  }
+
+  /* Header links: the color eases between quiet, hover and current. */
+  html.bp-motion .bp-nav__link {
+    transition: color var(--bp-dur) ease;
+  }
+
+  /* Search box. */
+  html.bp-motion header.rp-nav .rp-search-button {
+    transition:
+      border-color var(--bp-dur) ease,
+      background-color var(--bp-dur) ease;
+  }
+
+  html.bp-motion header.rp-nav .rp-search-button:focus-visible {
+    border-color: var(--bp-focus);
+  }
+
+  /* Icon buttons: a hover background and a small press. */
+  html.bp-motion .bp-icon-button,
+  html.bp-motion .bp-display .bp-dropdown__button {
+    transition:
+      background-color var(--bp-dur) ease,
+      color var(--bp-dur) ease,
+      transform var(--bp-dur-fast) var(--bp-ease-out);
+  }
+
+  html.bp-motion .bp-icon-button:active,
+  html.bp-motion .bp-display .bp-dropdown__button:active {
+    transform: scale(0.95);
+  }
+
+  /* Dropdown: the list fades in and settles 4px down; the chevron turns. */
+  html.bp-motion .bp-dropdown__chevron {
+    transition: transform var(--bp-dur-slow) var(--bp-ease-out);
+  }
+
+  html.bp-motion .bp-dropdown__list {
+    animation: bp-dropdown-in var(--bp-dur-slow) var(--bp-ease-out) both;
+  }
+
+  html.bp-motion .bp-choice {
+    transition:
+      background-color var(--bp-dur) ease,
+      color var(--bp-dur) ease;
+  }
+
+  html.bp-motion .bp-mobile-menu__panel:not([hidden]) {
+    animation: bp-fade-in var(--bp-dur-slow) var(--bp-ease-out) both;
+  }
+
+  /* Sidebar: rows fade their background; the active tint and bar ease in as the page changes. The group's
+     chevron and its rows open and close in Rspress's own inline styles (a rotate and a grid-rows
+     transition, both 200ms ease-out). */
+  html.bp-motion .rp-sidebar-item {
+    transition:
+      color var(--bp-dur) ease,
+      background-color var(--bp-dur) ease;
+  }
+
+  /* The bars exist on every row at opacity 0 (same geometry as the active ones in index.css), so the
+     active state is an opacity change and an empty pseudo never joins the row's flex layout. */
+  html.bp-motion .rp-sidebar-item::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 0;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--rp-c-brand);
+    opacity: 0;
+    transition: opacity var(--bp-dur-slow) var(--bp-ease-out);
+  }
+
+  html.bp-motion .rp-sidebar-item--group-item .rp-sidebar-item__left::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: -8px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--rp-c-brand);
+    opacity: 0;
+    transition: opacity var(--bp-dur-slow) var(--bp-ease-out);
+  }
+
+  html.bp-motion .rp-sidebar-item--active::before,
+  html.bp-motion
+    .rp-sidebar-item--group-item.rp-sidebar-item--active
+    .rp-sidebar-item__left::before {
+    opacity: 1;
+  }
+
+  /* Content. */
+  html.bp-motion .rp-doc a.rp-link:not(.rp-header-anchor) {
+    transition:
+      text-decoration-color var(--bp-dur) ease,
+      color var(--bp-dur) ease;
+  }
+
+  html.bp-motion .rp-doc :is(h1, h2, h3, h4, h5, h6) .rp-header-anchor {
+    transition:
+      opacity var(--bp-dur-slow) var(--bp-ease-out),
+      color var(--bp-dur) ease;
+  }
+
+  /* The copy button fades in with the block, and stays for keyboard focus; the check swaps in. */
+  html.bp-motion .rp-code-button-group__button {
+    transition: opacity var(--bp-dur-slow) var(--bp-ease-out);
+  }
+
+  html.bp-motion .rp-codeblock__content:focus-within .rp-code-button-group__button {
+    opacity: 1;
+  }
+
+  html.bp-motion .rp-code-button-group__icon {
+    transition:
+      opacity var(--bp-dur) var(--bp-ease-out),
+      transform var(--bp-dur) var(--bp-ease-out),
+      color var(--bp-dur) ease;
+  }
+
+  /* Outline: the marker is a pseudo-element Rspress shows on the active item, not one that travels, so
+     it fades and the text changes color. */
+  html.bp-motion .rp-toc-item__text,
+  html.bp-motion .rp-toc-item__text code {
+    transition: color var(--bp-dur) ease;
+  }
+
+  html.bp-motion .rp-toc-item::before {
+    content: '';
+    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--rp-outline-padding-x));
+    width: 1px;
+    height: 100%;
+    background-color: var(--rp-c-brand);
+    opacity: 0;
+    transition: opacity var(--bp-dur-slow) var(--bp-ease-out);
+  }
+
+  html.bp-motion .rp-toc-item--active::before {
+    opacity: 1;
+  }
+
+  /* Footer links. */
+  html.bp-motion .bp-sitefooter a:not(.bp-sitefooter__logo) {
+    transition: color var(--bp-dur) ease;
+  }
+
+  /* A keyboard focus ring fades in instead of snapping on. */
+  html.bp-motion :focus-visible {
+    animation: bp-focus-in var(--bp-dur) ease-out;
+  }
+
+  /* Theme switch: Rspress runs the switch inside a View Transition (themeConfig.enableAppearanceAnimation)
+     and draws a circular reveal. This swaps that for a short cross-fade of the whole page. The repeated
+     class outranks Rspress's own selectors whatever order the stylesheets load in. */
+  html.rp-appearance-transition.rp-appearance-transition.rp-appearance-transition::view-transition-old(root) {
+    z-index: 1;
+    animation: none;
+  }
+
+  html.rp-appearance-transition.rp-appearance-transition.rp-appearance-transition::view-transition-new(root) {
+    z-index: 2;
+    animation: bp-fade-in var(--bp-dur-slow) ease-out both;
+  }
+
+  @keyframes bp-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes bp-dropdown-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes bp-focus-in {
+    from {
+      outline-color: transparent;
+    }
+  }
+}
