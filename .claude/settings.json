@@ -1,0 +1,94 @@
+{
+    "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "env": {
+        "MOON_BUILTIN_REGISTRY_NAMESPACE": "titon",
+        "PROTO_BUILTIN_REGISTRY_NAMESPACE": "titon"
+    },
+    "hooks": {
+        "PostToolUse": [
+            {
+                "matcher": "Edit|Write",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format.sh"
+                    }
+                ]
+            }
+        ]
+    },
+    "permissions": {
+        "allow": [
+            "Bash(gh issue list *)",
+            "Bash(gh issue view *)",
+            "Bash(gh pr checks *)",
+            "Bash(gh pr diff *)",
+            "Bash(gh pr list *)",
+            "Bash(gh pr view *)",
+            "Bash(gh run list *)",
+            "Bash(gh run view *)",
+            "Bash(git diff *)",
+            "Bash(git grep *)",
+            "Bash(git log *)",
+            "Bash(git ls-files *)",
+            "Bash(git show *)",
+            "Bash(git status *)",
+            "Bash(make build *)",
+            "Bash(make check *)",
+            "Bash(make docs)",
+            "Bash(make format)",
+            "Bash(make help)",
+            "Bash(make lint *)",
+            "Bash(make outdated)",
+            "Bash(make templates)",
+            "Bash(make templates-check)",
+            "Bash(make typecheck *)",
+            "Bash(make zip)",
+            "Bash(moon project *)"
+        ],
+        "ask": [
+            "Bash(docker * prune *)",
+            "Bash(docker volume rm *)",
+            "Bash(gh issue close *)",
+            "Bash(gh issue comment *)",
+            "Bash(gh pr merge *)",
+            "Bash(gh release create *)",
+            "Bash(git branch -D *)",
+            "Bash(git push * --delete *)",
+            "Bash(pnpm * add *)",
+            "Bash(pnpm * remove *)",
+            "Bash(pnpm add *)",
+            "Bash(pnpm compose:cleanup *)",
+            "Bash(pnpm remove *)",
+            "Bash(pnpm run compose:cleanup *)"
+        ],
+        "deny": [
+            "Edit(/templates/astro/**)",
+            "Edit(/templates/expo/**)",
+            "Edit(/templates/fastapi-ai/**)",
+            "Edit(/templates/go-clean/**)",
+            "Edit(/templates/go-modular/**)",
+            "Edit(/templates/nextjs/**)",
+            "Edit(/templates/react-app/**)",
+            "Edit(/templates/shared-ui/**)",
+            "Edit(/templates/strapi/**)",
+            "Edit(/templates/tanstack-start/**)",
+            "Bash(gh release delete *)",
+            "Bash(gh repo delete *)",
+            "Bash(git add -A *)",
+            "Bash(git add .)",
+            "Bash(git checkout -- .)",
+            "Bash(git checkout .)",
+            "Bash(git clean *)",
+            "Bash(git commit * -n *)",
+            "Bash(git commit *--no-verify*)",
+            "Bash(git push * +*)",
+            "Bash(git push * -f*)",
+            "Bash(git push *--force*)",
+            "Bash(git push -f*)",
+            "Bash(git reset *--hard*)",
+            "Bash(git restore .)",
+            "Bash(git stash *)"
+        ]
+    }
+}
