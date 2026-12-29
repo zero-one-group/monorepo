@@ -20,6 +20,8 @@ Desktop.ini
 $RECYCLE.BIN/
 *tsbuildinfo
 *.bak
+*.pid
+*~
 coverage/
 temp/
 tmp/
@@ -45,6 +47,11 @@ lerna-debug.log*
 !.vscode/settings.json
 !.vscode/launch.json
 
+# Claude Code: personal settings and the worktrees agents create
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+/.claude/worktrees/
+
 # SQLite
 *.sqlite*
 *.sqlite3*
@@ -58,8 +65,6 @@ dist-ssr/
 .astro/
 .data
 .dist
-.cache
-.output
 .client
 .build
 .wrangler

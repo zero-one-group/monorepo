@@ -10,8 +10,17 @@ indent_style = space
 indent_size = 4
 max_line_length = 100
 
-[*.{prettierrc,json,jsonc,plist,go,rs}]
+[*.{prettierrc,json,jsonc,plist,go,rs,md,mdx}]
 max_line_length = off
+
+[*.go]
+indent_style = tab
+
+[{go.mod,go.work}]
+indent_style = tab
+
+[*.{tf,hcl}]
+indent_size = 2
 
 [*.{js,cjs,mjs,jsx,ts,mts,tsx,html,txt,astro}]
 indent_size = 2
