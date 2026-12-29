@@ -11,6 +11,7 @@
     "testing",
     "dependencies",
     "committing",
+    "working-with-llms",
     { "type": "divider" },
     { "type": "section-header", "label": "Ship" },
     "docker",

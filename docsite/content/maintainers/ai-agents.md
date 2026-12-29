@@ -14,7 +14,7 @@ The repository has instructions for coding agents, so that they follow the same 
 | `.agents/skills/` | Step-by-step procedures                                         |
 | `.claude/`        | Claude Code settings and subagents. It links to the same skills |
 
-New projects do not get these files. The [`nextjs`](/templates/nextjs) and [`go-modular`](/templates/go-modular) templates bring an `AGENTS.md` of their own.
+New projects do not get these files. The [`nextjs`](/templates/nextjs) and [`go-modular`](/templates/go-modular) templates bring an `AGENTS.md` of their own. [Working with LLMs](/guide/working-with-llms) is the page for people who use an agent in their project.
 
 ## Skills
 
