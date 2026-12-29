@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 # Arguments with default value (for build).
-ARG MOON_VERSION=2.5.3
+ARG MOON_VERSION=2.6.10
 ARG NODE_VERSION=24
 ARG DISTROLESS_TAG=nonroot
 
@@ -9,6 +9,10 @@ ARG DISTROLESS_TAG=nonroot
 # Base image with pnpm package manager.
 # -----------------------------------------------------------------------------
 FROM node:${NODE_VERSION}-trixie-slim AS base
+# Re-declare the global ARG, otherwise it is empty in this stage and the latest version is installed
+ARG MOON_VERSION
+# moon <= 2.6.10 pulls its plugins from ghcr.io/moonrepo, which is gone since the rename to Titon
+ENV MOON_BUILTIN_REGISTRY_NAMESPACE=titon PROTO_BUILTIN_REGISTRY_NAMESPACE=titon
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 COREPACK_INTEGRITY_KEYS=0 DO_NOT_TRACK=1
 ENV NODE_VERSION=$NODE_VERSION PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=true PNPM_HOME="/pnpm"
 ENV CI=true MOON_TOOLCHAIN_FORCE_GLOBALS=1 MOON_INSTALL_DIR="/usr/bin"
@@ -39,7 +43,7 @@ RUN set -eux; \
     chmod +x /usr/bin/tini
 
 # Install Moon CLI
-RUN bash -c 'bash <(curl -fsSL https://moonrepo.dev/install/moon.sh) "$MOON_VERSION"'
+RUN bash -c 'bash <(curl -fsSL https://titon.dev/install/moon.sh) "$MOON_VERSION"'
 
 WORKDIR /srv
 
