@@ -54,7 +54,11 @@ func (te *TestEnv) SetupPostgres() (*pgxpool.Pool, string, error) {
 				"POSTGRES_USER":     "testuser",
 				"POSTGRES_DB":       "testdb",
 			},
-			WaitingFor: wait.ForListeningPort("5432/tcp").WithStartupTimeout(120 * time.Second),
+			// The init phase restarts the server once, so an open port alone is not enough.
+			WaitingFor: wait.ForAll(
+				wait.ForLog("database system is ready to accept connections").WithOccurrence(2),
+				wait.ForListeningPort("5432/tcp"),
+			).WithDeadline(120 * time.Second),
 		},
 		Started: true,
 	})
