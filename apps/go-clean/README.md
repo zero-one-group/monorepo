@@ -5,7 +5,7 @@ Basic Go application for backend
 ### Prerequisites
 
 - Golang v1.24
-- [Moonrepo](https://moonrepo.dev/docs/getting-started/installation)
+- [Moon](https://titon.dev/moon/docs)
 - Postgres v17.x.x
 - Docker and Docker Compose (for containerized development)
 

@@ -1,6 +1,6 @@
-# https://moonrepo.dev/docs/config/project
-# yaml-language-server: $schema=https://moonrepo.dev/schemas/v2/project.json
-$schema: 'https://moonrepo.dev/schemas/v2/project.json'
+# https://titon.dev/moon/docs/project
+# yaml-language-server: $schema=https://titon.dev/schemas/v2/project.json
+$schema: 'https://titon.dev/schemas/v2/project.json'
 
 layer: application
 language: typescript
@@ -22,7 +22,7 @@ env:
 #   - 'shared-ui'
 
 # Since this project can infer task from script (package.json), then you can run any script as moon task.
-# @see: https://moonrepo.dev/api/types/interface/NodeConfig#inferTasksFromScripts
+# @see: https://titon.dev/moon/docs/toolchains/javascript#inferring-tasks-from-scripts
 # Example: `moon nextjs-app:start`
 tasks:
     dev:
